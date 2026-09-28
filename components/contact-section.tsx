@@ -1,18 +1,18 @@
 "use client"
 
-import type React from "react"
-
-import { useState } from "react"
+import React, { useState } from "react"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { Mail, Phone, MapPin, Calendar } from "lucide-react"
+import { Mail, Phone, MapPin, Calendar, Send, CheckCircle2, Clock, ArrowRight, Loader2, MessageSquare } from "lucide-react"
 
 export function ContactSection() {
   const [loading, setLoading] = useState(false)
+  const [successMessage, setSuccessMessage] = useState<string | null>(null)
+  const [errorMessage, setErrorMessage] = useState<string | null>(null)
+
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -25,6 +25,8 @@ export function ContactSection() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setLoading(true)
+    setSuccessMessage(null)
+    setErrorMessage(null)
 
     try {
       const res = await fetch("https://api.web3forms.com/submit", {
@@ -34,15 +36,15 @@ export function ContactSection() {
           Accept: "application/json",
         },
         body: JSON.stringify({
-          access_key: "53629de3-2da0-4a04-b4fa-bea10777e428", 
-          subject: "New Contact Form Submission",
+          access_key: "53629de3-2da0-4a04-b4fa-bea10777e428",
+          subject: "New Client Project Inquiry - SWAFFY",
           ...formData,
         }),
       })
 
       const result = await res.json()
       if (result.success) {
-        alert("Thank you! Your message has been sent successfully.")
+        setSuccessMessage("Brief received successfully. Our senior team will review your requirements and respond within 24 hours.")
         setFormData({
           name: "",
           email: "",
@@ -52,204 +54,266 @@ export function ContactSection() {
           message: "",
         })
       } else {
-        alert("Something went wrong. Please try again later.")
+        setErrorMessage("Transmission could not be completed. Please try again or email us directly at dnyan@swaffy.com.")
       }
     } catch (error) {
       console.error("Error:", error)
-      alert("Failed to send message. Please check your connection.")
+      setErrorMessage("Network error occurred. Please verify your connection or email dnyan@swaffy.com.")
     } finally {
       setLoading(false)
     }
   }
-
 
   const handleChange = (field: string, value: string) => {
     setFormData((prev) => ({ ...prev, [field]: value }))
   }
 
   return (
-    <section id="contact" className="py-24 bg-card">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-black mb-4 text-balance">
-            Ready to Transform Your Business?
+    <section id="contact" className="relative py-24 sm:py-32 bg-[#07090e] overflow-hidden border-t border-white/5">
+      {/* Ambient Lighting */}
+      <div className="absolute top-1/4 right-0 w-[550px] h-[550px] bg-[#2563eb]/10 blur-[160px] rounded-full pointer-events-none -z-10" />
+
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Section Header */}
+        <div className="text-center max-w-3xl mx-auto mb-16 sm:mb-20 space-y-4">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-mono text-[#38bdf8]">
+            <MessageSquare className="w-3.5 h-3.5" />
+            <span>Initiate Engagement</span>
+          </div>
+          <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-[1.15] text-balance">
+            Start a <span className="text-gradient-brand">Conversation.</span>
           </h2>
-          <p className="text-xl text-black max-w-3xl mx-auto text-pretty">
-            Get in touch with our digital marketing experts today. We'll analyze your current situation and create a
-            custom strategy to achieve your goals.
+          <p className="text-base sm:text-lg text-slate-300 font-normal leading-relaxed text-pretty">
+            We partner with an intentionally selective roster of businesses each quarter to guarantee partner-level
+            attention and maximum velocity. Submit your brief below or reserve a direct consultation.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-          {/* Contact Information */}
-          <div className="lg:col-span-1">
-            <div className="space-y-8">
-              <div>
-                <h3 className="text-2xl font-semibold text-black mb-6">Get in Touch</h3>
-                <div className="space-y-4">
-                  <div className="flex items-center">
-                    <Mail className="h-5 w-5 text-secondary mr-3" />
-                    <span className="text-black">dnyan@swaffy.com</span>
-                  </div>
-                  <div className="flex items-center">
-                    <Phone className="h-5 w-5 text-secondary mr-3" />
-                    <span className="text-black">+91 9421809738</span>
-                  </div>
-                  <div className="flex items-center">
-                    <MapPin className="h-5 w-5 text-secondary mr-3" />
-                    <span className="text-black">Pune, Maharastra, India 411001</span>
-                  </div>
-                </div>
-              </div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          {/* Left Column: Direct Channels & Cal.com */}
+          <div className="lg:col-span-5 space-y-6">
+            {/* Direct Channel Card */}
+            <div className="p-7 sm:p-8 rounded-3xl bg-[#0d111a] border border-white/10 space-y-5">
+              <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight">Direct Channels</h3>
+              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal">
+                Prefer direct communication? Connect directly with our leadership team without gatekeepers.
+              </p>
 
-              {/* Cal.com Integration */}
-              <Card className="border-secondary/20">
-                <CardHeader>
-                  <CardTitle className="flex items-center text-black">
-                    <Calendar className="h-5 w-5 text-secondary mr-2" />
-                    Schedule a Call
-                  </CardTitle>
-                  <CardDescription className="text-black">Book a free 30-minute consultation with our marketing experts</CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <Button
-                    className="w-full bg-secondary hover:bg-secondary/90 text-secondary-foreground"
-                    onClick={() => window.open("https://cal.com/swaffyteam/30min?overlayCalendar=true", "_blank")}
-                  >
-                    Book Free Consultation
-                  </Button>
-                </CardContent>
-              </Card>
-
-              
-
-              <div>
-                <h4 className="font-semibold text-black mb-3">Office Hours</h4>
-                <div className="space-y-2 text-sm text-black">
-                  <div className="flex justify-between">
-                    <span>Monday - Friday</span>
-                    <span>9:00 AM - 6:00 PM</span>
+              <div className="space-y-3 pt-2">
+                <a
+                  href="mailto:dnyan@swaffy.com"
+                  className="flex items-center gap-3.5 p-3.5 rounded-2xl bg-[#07090e] border border-white/5 hover:border-[#2563eb]/40 transition-all group cursor-pointer"
+                >
+                  <div className="w-10 h-10 rounded-xl bg-[#2563eb]/10 border border-[#2563eb]/30 flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform">
+                    <Mail className="h-5 w-5 text-[#38bdf8]" />
                   </div>
-                  <div className="flex justify-between">
-                    <span>Saturday</span>
-                    <span>10:00 AM - 4:00 PM</span>
+                  <div className="min-w-0">
+                    <div className="text-[10px] text-slate-400 font-mono uppercase tracking-wider">Executive Inbox</div>
+                    <div className="text-white font-semibold text-sm truncate group-hover:text-[#38bdf8] transition-colors">
+                      dnyan@swaffy.com
+                    </div>
                   </div>
-                  <div className="flex justify-between">
-                    <span>Sunday</span>
-                    <span>Closed</span>
+                </a>
+
+                <a
+                  href="tel:+919421809738"
+                  className="flex items-center gap-3.5 p-3.5 rounded-2xl bg-[#07090e] border border-white/5 hover:border-[#2563eb]/40 transition-all group cursor-pointer"
+                >
+                  <div className="w-10 h-10 rounded-xl bg-[#2563eb]/10 border border-[#2563eb]/30 flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform">
+                    <Phone className="h-5 w-5 text-[#38bdf8]" />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="text-[10px] text-slate-400 font-mono uppercase tracking-wider">Direct Phone / WhatsApp</div>
+                    <div className="text-white font-semibold text-sm truncate group-hover:text-[#38bdf8] transition-colors">
+                      +91 9421809738
+                    </div>
+                  </div>
+                </a>
+
+                <div className="flex items-start gap-3.5 p-3.5 rounded-2xl bg-[#07090e] border border-white/5">
+                  <div className="w-10 h-10 rounded-xl bg-[#2563eb]/10 border border-[#2563eb]/30 flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <MapPin className="h-5 w-5 text-[#38bdf8]" />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="text-[10px] text-slate-400 font-mono uppercase tracking-wider">Agency Studio</div>
+                    <div className="text-white font-semibold text-sm">
+                      Pune, Maharashtra, India
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
+
+            {/* Cal.com Scheduling Integration */}
+            <div className="p-7 sm:p-8 rounded-3xl bg-[#0d111a] border border-[#2563eb]/30 shadow-xl">
+              <div className="flex items-center gap-2 mb-2.5">
+                <span className="w-2 h-2 rounded-full bg-emerald-400" />
+                <span className="text-[11px] font-mono uppercase tracking-wider text-slate-300">
+                  Open For Client Consultation
+                </span>
+              </div>
+
+              <h4 className="text-lg sm:text-xl font-bold text-white mb-2 flex items-center gap-2">
+                <Calendar className="h-5 w-5 text-[#38bdf8]" />
+                Schedule 30-Min Strategy Call
+              </h4>
+              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed mb-5 font-normal">
+                Direct calendar access with our leadership team. We analyze your commercial requirements and outline a concrete action plan.
+              </p>
+
+              <Button
+                className="w-full bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-bold py-3.5 rounded-xl shadow-lg shadow-[#2563eb]/30 flex items-center justify-center gap-2 group transition-all cursor-pointer"
+                onClick={() => window.open("https://cal.com/swaffyteam/30min?overlayCalendar=true", "_blank")}
+              >
+                <span>Reserve Strategy Consultation</span>
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </Button>
+            </div>
           </div>
 
-          {/* Contact Form */}
-          <div className="lg:col-span-2">
-            <Card className="border-border">
-              <CardHeader>
-                <CardTitle className="text-black">Send us a Message</CardTitle>
-                <CardDescription className="text-black">Fill out the form below and we'll get back to you within 24 hours</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <form onSubmit={handleSubmit} className="space-y-6">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div className="space-y-2">
-                      <Label htmlFor="name">Full Name *</Label>
-                      <Input
-                        id="name"
-                        type="text"
-                        placeholder="Your full name"
-                        value={formData.name}
-                        onChange={(e) => handleChange("name", e.target.value)}
-                        required
-                        className="border-border focus:border-secondary "
-                      />
-                    </div>
-                    <div className="space-y-2">
-                      <Label htmlFor="email">Email Address *</Label>
-                      <Input
-                        id="email"
-                        type="email"
-                        placeholder="your@email.com"
-                        value={formData.email}
-                        onChange={(e) => handleChange("email", e.target.value)}
-                        required
-                        className="border-border focus:border-secondary"
-                      />
-                    </div>
-                  </div>
+          {/* Right Column: Project Brief Form (Web3Forms Preserved) */}
+          <div className="lg:col-span-7">
+            <div className="p-7 sm:p-10 rounded-3xl bg-[#0d111a] border border-white/10 shadow-2xl">
+              <div className="mb-7">
+                <h3 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">Submit Project Brief</h3>
+                <p className="text-xs sm:text-sm text-slate-300 mt-2 font-normal leading-relaxed">
+                  Provide context regarding your product, existing acquisition channels, and target commercial objectives.
+                </p>
+              </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div className="space-y-2">
-                      <Label htmlFor="company">Company Name</Label>
-                      <Input
-                        id="company"
-                        type="text"
-                        placeholder="Your company name"
-                        value={formData.company}
-                        onChange={(e) => handleChange("company", e.target.value)}
-                        className="border-border focus:border-secondary"
-                      />
-                    </div>
-                    <div className="space-y-2">
-                      <Label htmlFor="service">Service Interested In</Label>
-                      <Select value={formData.service} onValueChange={(value) => handleChange("service", value)}>
-                        <SelectTrigger className="border-border focus:border-secondary">
-                          <SelectValue placeholder="Select a service" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="seo">Search Engine Optimization</SelectItem>
-                          <SelectItem value="ppc">Pay-Per-Click Advertising</SelectItem>
-                          <SelectItem value="social">Social Media Marketing</SelectItem>
-                          <SelectItem value="web-design">Web Design & Development</SelectItem>
-                          <SelectItem value="analytics">Analytics & Reporting</SelectItem>
-                          <SelectItem value="content">Content Marketing</SelectItem>
-                          <SelectItem value="all">All Services</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    </div>
-                  </div>
+              {successMessage && (
+                <div className="mb-6 p-4 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-sm flex items-center gap-3">
+                  <CheckCircle2 className="w-5 h-5 flex-shrink-0 text-emerald-400" />
+                  <span>{successMessage}</span>
+                </div>
+              )}
 
-                  <div className="space-y-2">
-                    <Label htmlFor="budget">Monthly Budget Range</Label>
-                    <Select value={formData.budget} onValueChange={(value) => handleChange("budget", value)}>
-                      <SelectTrigger className="border-border focus:border-secondary">
-                        <SelectValue placeholder="Select your budget range" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="under-5k">Under $5,000</SelectItem>
-                        <SelectItem value="5k-10k">$5,000 - $10,000</SelectItem>
-                        <SelectItem value="10k-25k">$10,000 - $25,000</SelectItem>
-                        <SelectItem value="25k-50k">$25,000 - $50,000</SelectItem>
-                        <SelectItem value="over-50k">Over $50,000</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </div>
+              {errorMessage && (
+                <div className="mb-6 p-4 rounded-2xl bg-red-500/15 border border-red-500/30 text-red-300 text-sm">
+                  {errorMessage}
+                </div>
+              )}
 
-                  <div className="space-y-2">
-                    <Label htmlFor="message">Message *</Label>
-                    <Textarea
-                      id="message"
-                      placeholder="Tell us about your project and goals..."
-                      value={formData.message}
-                      onChange={(e) => handleChange("message", e.target.value)}
+              <form onSubmit={handleSubmit} className="space-y-5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div className="space-y-1.5">
+                    <Label htmlFor="name" className="text-slate-200 text-xs font-mono uppercase tracking-wider">
+                      Your Full Name *
+                    </Label>
+                    <Input
+                      id="name"
+                      type="text"
+                      placeholder="e.g. Rahul Sharma"
+                      value={formData.name}
+                      onChange={(e) => handleChange("name", e.target.value)}
                       required
-                      rows={5}
-                      className="border-border focus:border-secondary resize-none"
+                      className="bg-[#07090e] border-white/10 focus:border-[#2563eb] text-white rounded-xl h-11 px-4 placeholder:text-slate-500"
                     />
                   </div>
 
-                  <Button
-                    type="submit"
-                    disabled={loading}
-                    className="w-full bg-secondary hover:bg-secondary/90 text-secondary-foreground text-lg py-3"
-                  >
-                    {loading ? "Sending..." : "Send Message"}
-                  </Button>
+                  <div className="space-y-1.5">
+                    <Label htmlFor="email" className="text-slate-200 text-xs font-mono uppercase tracking-wider">
+                      Business Email *
+                    </Label>
+                    <Input
+                      id="email"
+                      type="email"
+                      placeholder="rahul@company.com"
+                      value={formData.email}
+                      onChange={(e) => handleChange("email", e.target.value)}
+                      required
+                      className="bg-[#07090e] border-white/10 focus:border-[#2563eb] text-white rounded-xl h-11 px-4 placeholder:text-slate-500"
+                    />
+                  </div>
+                </div>
 
-                </form>
-              </CardContent>
-            </Card>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div className="space-y-1.5">
+                    <Label htmlFor="company" className="text-slate-200 text-xs font-mono uppercase tracking-wider">
+                      Company / Website
+                    </Label>
+                    <Input
+                      id="company"
+                      type="text"
+                      placeholder="e.g. Acme Health / acme.com"
+                      value={formData.company}
+                      onChange={(e) => handleChange("company", e.target.value)}
+                      className="bg-[#07090e] border-white/10 focus:border-[#2563eb] text-white rounded-xl h-11 px-4 placeholder:text-slate-500"
+                    />
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <Label htmlFor="service" className="text-slate-200 text-xs font-mono uppercase tracking-wider">
+                      Primary Service Requirement
+                    </Label>
+                    <Select value={formData.service} onValueChange={(value) => handleChange("service", value)}>
+                      <SelectTrigger className="bg-[#07090e] border-white/10 focus:border-[#2563eb] text-white rounded-xl h-11 px-4">
+                        <SelectValue placeholder="Select service area" />
+                      </SelectTrigger>
+                      <SelectContent className="bg-[#0d111a] border-white/10 text-white">
+                        <SelectItem value="growth-strategy">Growth Strategy</SelectItem>
+                        <SelectItem value="performance-marketing">Performance Marketing</SelectItem>
+                        <SelectItem value="cro">Conversion Optimization (CRO)</SelectItem>
+                        <SelectItem value="custom-web">Custom Web Development</SelectItem>
+                        <SelectItem value="automation">Automation & Business Systems</SelectItem>
+                        <SelectItem value="analytics">Analytics & Tracking</SelectItem>
+                        <SelectItem value="full-system">Full Growth System (All)</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                </div>
+
+                <div className="space-y-1.5">
+                  <Label htmlFor="budget" className="text-slate-200 text-xs font-mono uppercase tracking-wider">
+                    Target Budget / Scope
+                  </Label>
+                  <Select value={formData.budget} onValueChange={(value) => handleChange("budget", value)}>
+                    <SelectTrigger className="bg-[#07090e] border-white/10 focus:border-[#2563eb] text-white rounded-xl h-11 px-4">
+                      <SelectValue placeholder="Select engagement scope" />
+                    </SelectTrigger>
+                    <SelectContent className="bg-[#0d111a] border-white/10 text-white">
+                      <SelectItem value="seed">Early Growth ($2,500 - $5,000 / month)</SelectItem>
+                      <SelectItem value="growth">Scaling ($5,000 - $10,000 / month)</SelectItem>
+                      <SelectItem value="scale">Enterprise ($10,000 - $25,000+ / month)</SelectItem>
+                      <SelectItem value="custom-project">Custom One-Off Infrastructure Build</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+
+                <div className="space-y-1.5">
+                  <Label htmlFor="message" className="text-slate-200 text-xs font-mono uppercase tracking-wider">
+                    Project Context & Objectives *
+                  </Label>
+                  <Textarea
+                    id="message"
+                    placeholder="Outline your current bottlenecks, target commercial goals, and timeline..."
+                    value={formData.message}
+                    onChange={(e) => handleChange("message", e.target.value)}
+                    required
+                    rows={4}
+                    className="bg-[#07090e] border-white/10 focus:border-[#2563eb] text-white rounded-xl p-4 placeholder:text-slate-500 resize-none"
+                  />
+                </div>
+
+                <Button
+                  type="submit"
+                  disabled={loading}
+                  className="w-full bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-bold text-sm sm:text-base py-3.5 h-auto rounded-xl shadow-lg shadow-[#2563eb]/25 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  {loading ? (
+                    <>
+                      <Loader2 className="w-5 h-5 animate-spin" />
+                      <span>Transmitting Project Brief...</span>
+                    </>
+                  ) : (
+                    <>
+                      <span>Transmit Project Brief</span>
+                      <Send className="w-4 h-4 ml-1" />
+                    </>
+                  )}
+                </Button>
+              </form>
+            </div>
           </div>
         </div>
       </div>

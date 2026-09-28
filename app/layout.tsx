@@ -7,29 +7,40 @@ import { Suspense } from "react"
 import "./globals.css"
 
 export const metadata: Metadata = {
-  title: "Swaffy - Digital Marketing Agency | SEO, PPC & Social Media Experts",
+  title: "SWAFFY — Growth & Technology Agency | Digital Systems That Move Businesses Forward",
   description:
-    "Transform your digital presence with Swaffy. Expert digital marketing services including SEO, PPC, social media marketing, and web design. Get results that matter.",
-  keywords: "digital marketing, SEO, PPC, social media marketing, web design, online marketing, digital agency",
-  authors: [{ name: "Swaffy Digital Marketing Agency" }],
-  creator: "Swaffy",
-  publisher: "Swaffy",
+    "SWAFFY combines growth strategy, performance marketing, and custom web development to help ambitious businesses attract attention, convert demand, and build digital experiences that actually move the business forward.",
+  keywords:
+    "Growth Agency, Digital Growth, Performance Marketing, Custom Web Development, Web Development Agency, Digital Strategy, Conversion Optimization, Business Automation, React Next.js Engineering, Analytics & Tracking",
+  authors: [{ name: "Dnyaneshwar Patil", url: "https://swaffy.com" }],
+  creator: "SWAFFY",
+  publisher: "SWAFFY",
   robots: "index, follow",
   openGraph: {
     type: "website",
     locale: "en_US",
     url: "https://swaffy.com",
-    title: "Swaffy - Digital Marketing Agency",
-    description: "Transform your digital presence with expert marketing services",
-    siteName: "Swaffy",
+    title: "SWAFFY — Growth & Technology Agency",
+    description:
+      "We combine growth strategy, performance marketing, and custom technology to build digital systems that move businesses forward.",
+    siteName: "SWAFFY",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Swaffy - Digital Marketing Agency",
-    description: "Transform your digital presence with expert marketing services",
+    title: "SWAFFY — Growth & Technology Agency",
+    description:
+      "We combine growth strategy, performance marketing, and custom technology to build digital systems that move businesses forward.",
   },
-  viewport: "width=device-width, initial-scale=1",
-  generator: "v0.app",
+  icons: {
+    icon: "/swaffy-logo.svg",
+    apple: "/swaffy-logo.png",
+  },
+}
+
+export const viewport = {
+  themeColor: "#07090e",
+  width: "device-width",
+  initialScale: 1,
 }
 
 export default function RootLayout({
@@ -39,8 +50,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`font-sans ${GeistSans.variable} ${GeistMono.variable}`}>
-        <Suspense fallback={<div>Loading...</div>}>{children}</Suspense>
+      <body className={`font-sans ${GeistSans.variable} ${GeistMono.variable} bg-[#07090e] text-slate-100 antialiased`}>
+        <Suspense fallback={<div className="min-h-screen bg-[#07090e] text-slate-400 p-8">Loading SWAFFY...</div>}>
+          {children}
+        </Suspense>
         <Analytics />
       </body>
     </html>
