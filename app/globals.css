@@ -4,37 +4,34 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  /* SWAFFY International Agency Palette */
-  /* Derived directly from the SWAFFY brand logo: Deep Obsidian, Charcoal, Royal Blue #2563EB, Sky #38BDF8 */
-  --background: #07090e;
-  --foreground: #f8fafc;
+  --background: #ffffff;
+  --foreground: #0f172a;
 
-  --card: #0d111a;
-  --card-foreground: #f8fafc;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
 
-  --popover: #0d111a;
-  --popover-foreground: #f8fafc;
+  --popover: #ffffff;
+  --popover-foreground: #0f172a;
 
-  /* Official Brand Accents from Logo */
-  --primary: #2563eb;
-  --primary-hover: #1d4ed8;
+  --primary: #1d6cfb;
+  --primary-hover: #1557d0;
   --primary-foreground: #ffffff;
 
-  --accent-blue: #2563eb;
+  --accent-blue: #1d6cfb;
   --accent-sky: #38bdf8;
-  --accent-navy: #17185b;
+  --accent-navy: #0a0f1d;
 
-  --secondary: #121826;
-  --secondary-foreground: #e2e8f0;
+  --secondary: #f1f5f9;
+  --secondary-foreground: #1e293b;
 
-  --muted: #111624;
-  --muted-foreground: #94a3b8;
+  --muted: #f8fafc;
+  --muted-foreground: #64748b;
 
-  --border: rgba(255, 255, 255, 0.08);
-  --border-subtle: rgba(255, 255, 255, 0.06);
-  --border-highlight: rgba(37, 99, 235, 0.35);
-  --input: #121826;
-  --ring: #2563eb;
+  --border: #e2e8f0;
+  --border-subtle: #f1f5f9;
+  --border-highlight: rgba(29, 108, 251, 0.35);
+  --input: #f1f5f9;
+  --ring: #1d6cfb;
 
   --radius: 0.75rem;
 }
@@ -73,14 +70,13 @@
 
   html {
     scroll-behavior: smooth;
-    color-scheme: dark;
-    background-color: #07090e;
+    background-color: #ffffff;
     overflow-x: clip;
   }
 
   body {
-    background-color: #07090e;
-    color: #f8fafc;
+    background-color: #ffffff;
+    color: #0f172a;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     overflow-x: clip;
     min-height: 100vh;
@@ -90,88 +86,82 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
-  /* Refined high-end scrollbar */
   ::-webkit-scrollbar {
     width: 6px;
   }
   ::-webkit-scrollbar-track {
-    background: #07090e;
+    background: #f8fafc;
   }
   ::-webkit-scrollbar-thumb {
-    background: #1e2638;
+    background: #cbd5e1;
     border-radius: 3px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #2b3752;
+    background: #94a3b8;
   }
 }
 
-/* Agency Visual System Classes */
+/* Agency Visual System Classes - Light Theme */
 .bg-obsidian {
-  background-color: #07090e;
+  background-color: #ffffff;
 }
 
 .bg-charcoal {
-  background-color: #0d111a;
+  background-color: #f8fafc;
 }
 
 .bg-charcoal-elevated {
-  background-color: #111624;
+  background-color: #f1f5f9;
 }
 
-/* Subtle, refined card styling (never loud or noisy) */
 .agency-card {
-  background: #0d111a;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .agency-card:hover {
-  border-color: rgba(56, 189, 248, 0.25);
-  background: #101522;
+  border-color: #93c5fd;
+  background: #f0f9ff;
   transform: translateY(-2px);
 }
 
-/* Subtle border utility */
 .border-subtle {
-  border-color: rgba(255, 255, 255, 0.08);
+  border-color: #e2e8f0;
 }
 
 .border-accent {
   border-color: rgba(37, 99, 235, 0.3);
 }
 
-/* Brand Accent Gradient Text */
+/* Brand Accent Gradient Text - Visible on white */
 .text-gradient-brand {
-  background: linear-gradient(135deg, #ffffff 40%, #93c5fd 80%, #38bdf8 100%);
+  background: linear-gradient(135deg, #2563eb 0%, #3b82f6 50%, #60a5fa 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .text-gradient-subtle {
-  background: linear-gradient(180deg, #ffffff 30%, #cbd5e1 100%);
+  background: linear-gradient(180deg, #1e293b 30%, #475569 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-/* Subtle Brand Glow (used sparingly for primary actions) */
 .glow-brand {
-  box-shadow: 0 0 24px rgba(37, 99, 235, 0.25);
+  box-shadow: 0 0 24px rgba(37, 99, 235, 0.2);
 }
 
 .glow-brand:hover {
-  box-shadow: 0 0 36px rgba(37, 99, 235, 0.4);
+  box-shadow: 0 0 36px rgba(37, 99, 235, 0.35);
 }
 
-/* Very subtle background grid pattern for depth */
 .bg-subtle-grid {
   background-size: 48px 48px;
   background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    linear-gradient(to right, rgba(0, 0, 0, 0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.02) 1px, transparent 1px);
 }
 
-/* Micro-interaction for numbers and badges */
 @keyframes pulseSubtle {
   0%, 100% { opacity: 1; transform: scale(1); }
   50% { opacity: 0.6; transform: scale(0.96); }

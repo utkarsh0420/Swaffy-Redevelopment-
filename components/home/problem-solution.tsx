@@ -50,28 +50,24 @@ export function ProblemSolution() {
   ]
 
   return (
-    <section className="py-24 sm:py-32 bg-[#07090e] border-t border-white/5 relative overflow-hidden">
+    <section className="py-24 sm:py-32 bg-white border-t border-gray-100 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
         <div className="max-w-3xl mb-16 sm:mb-20 space-y-4">
-          <div className="text-[11px] font-mono uppercase tracking-widest text-[#38bdf8] flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#38bdf8]" />
+          <div className="text-[11px] font-mono uppercase tracking-widest text-blue-600 flex items-center gap-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-blue-600" />
             <span>Diagnosis & Resolution</span>
           </div>
 
-          {/* Exact Headline Requirement */}
-          <h2 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.12] text-balance">
+          <h2 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-gray-900 tracking-tight leading-[1.12] text-balance">
             Where Growth Breaks Down — <br />
-            <span className="text-gradient-brand">And How We Fix It.</span>
+            <span className="text-blue-600">And How We Fix It.</span>
           </h2>
 
-          {/* Exact Supporting Copy Requirement */}
-          <p className="text-base sm:text-lg text-slate-300 font-normal leading-relaxed">
+          <p className="text-base sm:text-lg text-gray-500 font-normal leading-relaxed">
             Growth rarely fails because one thing is completely broken. It fails when the pieces don't work together.
           </p>
         </div>
 
-        {/* 4 Interactive Problem → Solution Modules (Making Solution the Hero) */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {items.map((item, idx) => {
             const isSelected = activeItem === idx
@@ -81,43 +77,41 @@ export function ProblemSolution() {
                 onClick={() => setActiveItem(idx)}
                 className={`p-7 sm:p-8 rounded-3xl border transition-all duration-300 cursor-pointer flex flex-col justify-between space-y-6 ${
                   isSelected
-                    ? "bg-[#0d111a] border-[#2563eb]/50 shadow-xl shadow-[#2563eb]/10"
-                    : "bg-[#0a0e17] border-white/5 hover:border-white/15"
+                    ? "bg-blue-50/50 border-blue-200 shadow-xl shadow-blue-100/30"
+                    : "bg-white border-gray-100 hover:border-gray-200"
                 }`}
               >
-                {/* Top: Problem (Visually Muted) */}
-                <div className="space-y-2 pb-5 border-b border-white/5">
+                <div className="space-y-2 pb-5 border-b border-gray-100">
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-mono uppercase tracking-wider text-slate-500 font-medium">
+                    <span className="text-[10px] font-mono uppercase tracking-wider text-gray-400 font-medium">
                       0{idx + 1} — The Problem
                     </span>
-                    <span className="w-1.5 h-1.5 rounded-full bg-slate-600" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-gray-300" />
                   </div>
-                  <h4 className="text-sm font-semibold text-slate-400 tracking-tight">
+                  <h4 className="text-sm font-semibold text-gray-500 tracking-tight">
                     {item.problemTitle}
                   </h4>
-                  <p className="text-xs text-slate-400 leading-relaxed font-normal">
+                  <p className="text-xs text-gray-400 leading-relaxed font-normal">
                     {item.problemDesc}
                   </p>
                 </div>
 
-                {/* Bottom: SWAFFY Solution (The Hero — Brighter, Prominent, Brand Accent) */}
                 <div className="space-y-2.5">
                   <div className="flex items-center gap-2">
-                    <span className="text-[11px] font-mono uppercase tracking-wider text-[#38bdf8] font-bold">
+                    <span className="text-[11px] font-mono uppercase tracking-wider text-blue-600 font-bold">
                       SWAFFY Solution
                     </span>
-                    <span className="text-slate-600">•</span>
-                    <span className="text-xs text-slate-400 font-mono">
+                    <span className="text-gray-300">•</span>
+                    <span className="text-xs text-gray-400 font-mono">
                       {item.deliverable}
                     </span>
                   </div>
 
-                  <h3 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight flex items-center gap-2">
+                  <h3 className="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight flex items-center gap-2">
                     <span>{item.solutionTitle}</span>
                   </h3>
 
-                  <p className="text-sm text-slate-200 leading-relaxed font-normal font-medium">
+                  <p className="text-sm text-gray-600 leading-relaxed font-normal">
                     {item.solutionDesc}
                   </p>
                 </div>
@@ -126,13 +120,12 @@ export function ProblemSolution() {
           })}
         </div>
 
-        {/* Psychological Movement Indicator: Problem → Clarity → Solution */}
-        <div className="mt-12 p-6 rounded-2xl bg-[#0a0e17] border border-white/5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs font-mono text-slate-400">
+        <div className="mt-12 p-6 rounded-2xl bg-gray-50 border border-gray-100 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs font-mono text-gray-400">
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-emerald-400" />
-            <span className="text-slate-300">We don't sell disconnected tactics. We build cohesive commercial solutions.</span>
+            <span className="w-2 h-2 rounded-full bg-emerald-500" />
+            <span className="text-gray-600">We don't sell disconnected tactics. We build cohesive commercial solutions.</span>
           </div>
-          <div className="text-[11px] text-slate-400">
+          <div className="text-[11px] text-gray-400">
             Problem → Clarity → Solution
           </div>
         </div>

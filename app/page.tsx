@@ -22,41 +22,18 @@ export default function HomePage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#07090e] text-slate-100 selection:bg-[#2563eb] selection:text-white">
-      {/* Navigation (5-page architecture + CTA) */}
+    <main className="min-h-screen bg-white text-gray-900">
       <Header onOpenConversation={handleOpenConversation} />
-
-      {/* 1. Hero: We Build Digital Systems That Move Businesses Forward */}
       <HeroHome onOpenConversation={handleOpenConversation} />
-
-      {/* 2. Trust / Positioning: Strategy. Technology. Execution. */}
       <TrustStrip />
-
-      {/* 3. Problem → Solution: Where Growth Breaks Down — And How We Fix It */}
       <ProblemSolution />
-
-      {/* 4. SWAFFY Growth System: We Build The System Around The Growth Opportunity */}
       <GrowthSystem />
-
-      {/* 5. Services / Capabilities: Everything Working Toward One Outcome */}
       <WhatWeDo />
-
-      {/* 6. Custom Web Development: When Your Business Needs More Than a Template */}
       <CustomWebHome onOpenConversation={handleOpenConversation} />
-
-      {/* 7. Selected Work: GMC, E-Commerce Plus, Executive Brand */}
       <WorkPreview />
-
-      {/* 8. Founder: Great digital work starts with understanding the business behind it */}
       <FounderPreview />
-
-      {/* 9. Commercial Offer / 14-Day Pilot: See What Your Business Could Look Like With the Right System Behind It */}
       <PilotCta onOpenConversation={handleOpenConversation} />
-
-      {/* 10. Minimal Agency Footer */}
       <Footer />
-
-      {/* Interactive 14-Day Pilot / Conversation Modal */}
       <ConversationModal
         isOpen={conversationModalOpen}
         onClose={() => setConversationModalOpen(false)}

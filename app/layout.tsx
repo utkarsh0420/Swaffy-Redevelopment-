@@ -38,7 +38,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport = {
-  themeColor: "#07090e",
+  themeColor: "#ffffff",
   width: "device-width",
   initialScale: 1,
 }
@@ -50,8 +50,8 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`font-sans ${GeistSans.variable} ${GeistMono.variable} bg-[#07090e] text-slate-100 antialiased`}>
-        <Suspense fallback={<div className="min-h-screen bg-[#07090e] text-slate-400 p-8">Loading SWAFFY...</div>}>
+      <body className={`font-sans ${GeistSans.variable} ${GeistMono.variable} bg-white text-gray-900 antialiased`}>
+        <Suspense fallback={<div className="min-h-screen bg-white text-gray-400 p-8">Loading SWAFFY...</div>}>
           {children}
         </Suspense>
         <Analytics />
