@@ -4,18 +4,19 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  /* SWAFFY International Agency Palette */
-  /* Derived directly from the SWAFFY brand logo: Deep Obsidian, Charcoal, Royal Blue #2563EB, Sky #38BDF8 */
-  --background: #07090e;
+  /* SWAFFY Architectural Visual System */
+  --background: #06080c;
   --foreground: #f8fafc;
 
-  --card: #0d111a;
+  --surface: #0b0f17;
+  --surface-elevated: #111724;
+  --card: #0b0f17;
   --card-foreground: #f8fafc;
 
-  --popover: #0d111a;
+  --popover: #0b0f17;
   --popover-foreground: #f8fafc;
 
-  /* Official Brand Accents from Logo */
+  /* Official Brand Accents */
   --primary: #2563eb;
   --primary-hover: #1d4ed8;
   --primary-foreground: #ffffff;
@@ -24,16 +25,15 @@
   --accent-sky: #38bdf8;
   --accent-navy: #17185b;
 
-  --secondary: #121826;
+  --secondary: #111724;
   --secondary-foreground: #e2e8f0;
 
-  --muted: #111624;
+  --muted: #0f141f;
   --muted-foreground: #94a3b8;
 
   --border: rgba(255, 255, 255, 0.08);
-  --border-subtle: rgba(255, 255, 255, 0.06);
-  --border-highlight: rgba(37, 99, 235, 0.35);
-  --input: #121826;
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --input: #0b0f17;
   --ring: #2563eb;
 
   --radius: 0.75rem;
@@ -41,7 +41,7 @@
 
 @theme inline {
   --font-sans: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-mono: var(--font-geist-mono), monospace;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -61,25 +61,24 @@
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 6px);
+  --radius-xl: calc(var(--radius) + 4px);
 }
 
 @layer base {
   * {
     border-color: var(--border);
-    outline-color: var(--ring);
     box-sizing: border-box;
   }
 
   html {
     scroll-behavior: smooth;
     color-scheme: dark;
-    background-color: #07090e;
+    background-color: #06080c;
     overflow-x: clip;
   }
 
   body {
-    background-color: #07090e;
+    background-color: #06080c;
     color: #f8fafc;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     overflow-x: clip;
@@ -90,12 +89,20 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
-  /* Refined high-end scrollbar */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #38bdf8;
+    outline-offset: 2px;
+  }
+
   ::-webkit-scrollbar {
     width: 6px;
   }
   ::-webkit-scrollbar-track {
-    background: #07090e;
+    background: #06080c;
   }
   ::-webkit-scrollbar-thumb {
     background: #1e2638;
@@ -106,77 +113,52 @@
   }
 }
 
-/* Agency Visual System Classes */
-.bg-obsidian {
-  background-color: #07090e;
-}
-
-.bg-charcoal {
-  background-color: #0d111a;
-}
-
-.bg-charcoal-elevated {
-  background-color: #111624;
-}
-
-/* Subtle, refined card styling (never loud or noisy) */
-.agency-card {
-  background: #0d111a;
+/* Architectural Surfaces & Precision Grids */
+.surface-panel {
+  background: #0b0f17;
   border: 1px solid rgba(255, 255, 255, 0.08);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.04);
 }
 
-.agency-card:hover {
-  border-color: rgba(56, 189, 248, 0.25);
-  background: #101522;
-  transform: translateY(-2px);
+.surface-panel-interactive {
+  background: #0b0f17;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.04);
+  transition: border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Subtle border utility */
-.border-subtle {
-  border-color: rgba(255, 255, 255, 0.08);
+.surface-panel-interactive:hover {
+  border-color: rgba(255, 255, 255, 0.16);
+  background: #0f141f;
 }
 
-.border-accent {
-  border-color: rgba(37, 99, 235, 0.3);
+.bg-architectural-grid {
+  background-size: 64px 64px;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
 }
 
-/* Brand Accent Gradient Text */
+.bg-dot-matrix {
+  background-size: 24px 24px;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+}
+
 .text-gradient-brand {
-  background: linear-gradient(135deg, #ffffff 40%, #93c5fd 80%, #38bdf8 100%);
+  background: linear-gradient(135deg, #ffffff 35%, #bfdbfe 75%, #38bdf8 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-.text-gradient-subtle {
-  background: linear-gradient(180deg, #ffffff 30%, #cbd5e1 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-/* Subtle Brand Glow (used sparingly for primary actions) */
-.glow-brand {
-  box-shadow: 0 0 24px rgba(37, 99, 235, 0.25);
-}
-
-.glow-brand:hover {
-  box-shadow: 0 0 36px rgba(37, 99, 235, 0.4);
-}
-
-/* Very subtle background grid pattern for depth */
-.bg-subtle-grid {
-  background-size: 48px 48px;
-  background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-}
-
-/* Micro-interaction for numbers and badges */
-@keyframes pulseSubtle {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.6; transform: scale(0.96); }
-}
-
-.pulse-beacon {
-  animation: pulseSubtle 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

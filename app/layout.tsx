@@ -1,35 +1,51 @@
 import type React from "react"
-import type { Metadata } from "next"
+import type { Metadata, Viewport } from "next"
 import { GeistSans } from "geist/font/sans"
 import { GeistMono } from "geist/font/mono"
 import { Analytics } from "@vercel/analytics/next"
 import { Suspense } from "react"
+import { SiteShell } from "@/components/site-shell"
+import { SWAFFY_CONTACT } from "@/lib/swaffy-data"
 import "./globals.css"
 
 export const metadata: Metadata = {
-  title: "SWAFFY — Growth & Technology Agency | Digital Systems That Move Businesses Forward",
+  metadataBase: new URL(SWAFFY_CONTACT.siteUrl),
+  title: {
+    default: "SWAFFY — Technology-Driven Growth, Systems & Software Company",
+    template: "%s | SWAFFY",
+  },
   description:
-    "SWAFFY combines growth strategy, performance marketing, and custom web development to help ambitious businesses attract attention, convert demand, and build digital experiences that actually move the business forward.",
-  keywords:
-    "Growth Agency, Digital Growth, Performance Marketing, Custom Web Development, Web Development Agency, Digital Strategy, Conversion Optimization, Business Automation, React Next.js Engineering, Analytics & Tracking",
-  authors: [{ name: "Dnyaneshwar Patil", url: "https://swaffy.com" }],
+    "SWAFFY combines customer acquisition, sales automation, CRM infrastructure, and custom software development to build the systems behind sustainable business growth. Creators of Swaffy Solar OS.",
+  keywords: [
+    "Digital Growth Agency",
+    "Performance Marketing Agency",
+    "Website Development",
+    "Business Automation",
+    "AI Automation Solutions",
+    "CRM Development",
+    "Custom Software Development",
+    "Solar Business Management Software",
+    "Solar CRM",
+    "Solar Lead Management Software",
+  ],
+  authors: [{ name: "SWAFFY", url: SWAFFY_CONTACT.siteUrl }],
   creator: "SWAFFY",
   publisher: "SWAFFY",
-  robots: "index, follow",
+  robots: { index: true, follow: true },
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://swaffy.com",
-    title: "SWAFFY — Growth & Technology Agency",
+    url: SWAFFY_CONTACT.siteUrl,
+    title: "SWAFFY — Technology-Driven Growth, Systems & Software Company",
     description:
-      "We combine growth strategy, performance marketing, and custom technology to build digital systems that move businesses forward.",
+      "From customer acquisition to intelligent automation and custom technology, Swaffy helps businesses build, operate and scale with confidence.",
     siteName: "SWAFFY",
   },
   twitter: {
     card: "summary_large_image",
-    title: "SWAFFY — Growth & Technology Agency",
+    title: "SWAFFY — Technology-Driven Growth, Systems & Software Company",
     description:
-      "We combine growth strategy, performance marketing, and custom technology to build digital systems that move businesses forward.",
+      "We don't just help businesses get attention. We build the systems that turn attention into growth.",
   },
   icons: {
     icon: "/swaffy-logo.svg",
@@ -37,10 +53,27 @@ export const metadata: Metadata = {
   },
 }
 
-export const viewport = {
-  themeColor: "#07090e",
+export const viewport: Viewport = {
+  themeColor: "#06080c",
   width: "device-width",
   initialScale: 1,
+}
+
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "SWAFFY",
+  url: SWAFFY_CONTACT.siteUrl,
+  email: SWAFFY_CONTACT.email,
+  telephone: SWAFFY_CONTACT.phoneDisplay,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Pune",
+    addressRegion: "Maharashtra",
+    addressCountry: "IN",
+  },
+  description:
+    "Technology-driven growth and digital solutions company building customer acquisition engines, CRM & automation infrastructure, custom software, and Swaffy Solar OS.",
 }
 
 export default function RootLayout({
@@ -50,9 +83,21 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`font-sans ${GeistSans.variable} ${GeistMono.variable} bg-[#07090e] text-slate-100 antialiased`}>
-        <Suspense fallback={<div className="min-h-screen bg-[#07090e] text-slate-400 p-8">Loading SWAFFY...</div>}>
-          {children}
+      <body
+        className={`font-sans ${GeistSans.variable} ${GeistMono.variable} bg-[#06080c] text-slate-100 antialiased`}
+      >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+        />
+        <Suspense
+          fallback={
+            <div className="min-h-screen bg-[#06080c] text-slate-400 flex items-center justify-center text-xs font-mono">
+              Loading SWAFFY...
+            </div>
+          }
+        >
+          <SiteShell>{children}</SiteShell>
         </Suspense>
         <Analytics />
       </body>

@@ -1,0 +1,60 @@
+"use client"
+
+import React, { createContext, useContext, useState, useCallback } from "react"
+import { Header } from "@/components/header"
+import { Footer } from "@/components/footer"
+import { ConversationModal } from "@/components/conversation-modal"
+
+export type EnquiryContext = {
+  service?: string
+  heading?: string
+  subheading?: string
+  subject?: string
+}
+
+interface ConversationContextValue {
+  openConversation: (options?: EnquiryContext) => void
+  closeConversation: () => void
+}
+
+const ConversationContext = createContext<ConversationContextValue | null>(null)
+
+export function useConversation() {
+  const ctx = useContext(ConversationContext)
+  if (!ctx) {
+    throw new Error("useConversation must be used within SiteShell")
+  }
+  return ctx
+}
+
+export function SiteShell({ children }: { children: React.ReactNode }) {
+  const [isOpen, setIsOpen] = useState(false)
+  const [enquiryContext, setEnquiryContext] = useState<EnquiryContext>({})
+
+  const openConversation = useCallback((options?: EnquiryContext) => {
+    setEnquiryContext(options ?? {})
+    setIsOpen(true)
+  }, [])
+
+  const closeConversation = useCallback(() => {
+    setIsOpen(false)
+  }, [])
+
+  return (
+    <ConversationContext.Provider value={{ openConversation, closeConversation }}>
+      <div className="min-h-screen flex flex-col bg-[#06080c] text-slate-100 selection:bg-[#2563eb] selection:text-white">
+        <Header onOpenConversation={() => openConversation()} />
+        <div className="flex-1">{children}</div>
+        <Footer />
+        <ConversationModal
+          isOpen={isOpen}
+          onClose={closeConversation}
+          initialService={enquiryContext.service}
+          heading={enquiryContext.heading}
+          subheading={enquiryContext.subheading}
+          subject={enquiryContext.subject}
+        />
+      </div>
+    </ConversationContext.Provider>
+  )
+}

@@ -1,14 +1,26 @@
 "use client"
 
-import React, { useState } from "react"
-import { X, Calendar, Send, CheckCircle2, ShieldCheck, ArrowRight, Loader2, Sparkles } from "lucide-react"
+import React, { useState, useEffect } from "react"
+import { X, Calendar, Send, CheckCircle2, ArrowRight, Loader2, MessageSquare } from "lucide-react"
+import { ALL_ENQUIRY_SERVICES, SWAFFY_CONTACT } from "@/lib/swaffy-data"
 
 interface ConversationModalProps {
   isOpen: boolean
   onClose: () => void
+  initialService?: string
+  heading?: string
+  subheading?: string
+  subject?: string
 }
 
-export function ConversationModal({ isOpen, onClose }: ConversationModalProps) {
+export function ConversationModal({
+  isOpen,
+  onClose,
+  initialService,
+  heading,
+  subheading,
+  subject,
+}: ConversationModalProps) {
   const [loading, setLoading] = useState(false)
   const [success, setSuccess] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -18,9 +30,29 @@ export function ConversationModal({ isOpen, onClose }: ConversationModalProps) {
     email: "",
     phone: "",
     company: "",
-    service: "14-Day Growth Pilot",
+    service: initialService || ALL_ENQUIRY_SERVICES[0],
     notes: "",
   })
+
+  useEffect(() => {
+    if (isOpen) {
+      setSuccess(false)
+      setError(null)
+      setFormData((prev) => ({
+        ...prev,
+        service: initialService || ALL_ENQUIRY_SERVICES[0],
+      }))
+    }
+  }, [isOpen, initialService])
+
+  useEffect(() => {
+    if (!isOpen) return
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose()
+    }
+    window.addEventListener("keydown", handleKeyDown)
+    return () => window.removeEventListener("keydown", handleKeyDown)
+  }, [isOpen, onClose])
 
   if (!isOpen) return null
 
@@ -30,197 +62,270 @@ export function ConversationModal({ isOpen, onClose }: ConversationModalProps) {
     setError(null)
 
     try {
-      const res = await fetch("https://api.web3forms.com/submit", {
+      const res = await fetch(SWAFFY_CONTACT.web3formsUrl, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",
         },
         body: JSON.stringify({
-          access_key: "53629de3-2da0-4a04-b4fa-bea10777e428",
-          subject: "SWAFFY 14-Day Pilot Application",
-          ...formData,
+          access_key: SWAFFY_CONTACT.web3formsAccessKey,
+          subject: subject || `New SWAFFY Enquiry — ${formData.service}`,
+          name: formData.name,
+          email: formData.email,
+          phone: formData.phone,
+          company: formData.company,
+          service: formData.service,
+          message: formData.notes,
         }),
       })
 
       const result = await res.json()
       if (result.success) {
         setSuccess(true)
+        setFormData({
+          name: "",
+          email: "",
+          phone: "",
+          company: "",
+          service: initialService || ALL_ENQUIRY_SERVICES[0],
+          notes: "",
+        })
       } else {
-        setError("Failed to transmit request. Please schedule directly via Cal.com.")
+        setError(
+          `Unable to submit right now. Please book directly on Cal.com or email ${SWAFFY_CONTACT.email}.`
+        )
       }
-    } catch (err) {
-      setError("Network issue. Please schedule directly via Cal.com.")
+    } catch {
+      setError(
+        `Network error. Please book directly on Cal.com or email ${SWAFFY_CONTACT.email}.`
+      )
     } finally {
       setLoading(false)
     }
   }
 
-  const openCalDirect = () => {
-    window.open("https://cal.com/swaffyteam/30min?overlayCalendar=true", "_blank")
-  }
-
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto bg-black/80 backdrop-blur-md animate-in fade-in duration-200">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto bg-black/80 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="conversation-modal-title"
+      onClick={onClose}
+    >
       <div
-        className="relative w-full max-w-xl rounded-3xl bg-[#0d111a] border border-white/10 p-6 sm:p-8 shadow-2xl text-left overflow-hidden my-8"
+        className="relative w-full max-w-xl rounded-2xl bg-[#0b0f17] border border-white/12 p-6 sm:p-8 shadow-2xl text-left my-8"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Subtle Ambient Radial */}
-        <div className="absolute top-0 right-0 w-[300px] h-[300px] bg-[#2563eb]/10 blur-[100px] rounded-full pointer-events-none -z-10" />
-
-        {/* Close Button */}
         <button
+          type="button"
           onClick={onClose}
-          className="absolute top-5 right-5 p-2 rounded-full bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white transition-colors cursor-pointer"
-          aria-label="Close modal"
+          className="absolute top-5 right-5 p-2 rounded-lg bg-white/[0.04] hover:bg-white/[0.1] text-slate-400 hover:text-white transition-colors cursor-pointer"
+          aria-label="Close enquiry dialog"
         >
-          <X className="w-5 h-5" />
+          <X className="w-4 h-4" />
         </button>
 
         {success ? (
-          <div className="text-center py-10 space-y-4">
-            <div className="w-16 h-16 rounded-full bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center mx-auto text-emerald-400">
-              <CheckCircle2 className="w-8 h-8" />
+          <div className="text-center py-8 space-y-4">
+            <div className="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center mx-auto text-emerald-400">
+              <CheckCircle2 className="w-6 h-6" />
             </div>
-            <h3 className="text-2xl font-bold text-white tracking-tight">
-              14-Day Pilot Request Received
+            <h3 id="conversation-modal-title" className="text-2xl font-bold text-white tracking-tight">
+              Enquiry Received
             </h3>
             <p className="text-sm text-slate-300 max-w-md mx-auto leading-relaxed">
-              Our leadership team will review your business details and reach out within 24 hours to schedule our initial diagnostic conversation.
+              Thank you. Our team has received your project details and will review them before responding via email or phone.
             </p>
-            <div className="pt-4">
-              <button
-                onClick={onClose}
-                className="px-6 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-mono tracking-wider uppercase transition-colors cursor-pointer"
+            <div className="pt-3 flex flex-wrap items-center justify-center gap-3">
+              <a
+                href={SWAFFY_CONTACT.calUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-xs font-semibold transition-colors"
               >
-                Close Window
+                <Calendar className="w-3.5 h-3.5" />
+                <span>Schedule a Call</span>
+              </a>
+              <button
+                type="button"
+                onClick={onClose}
+                className="px-4 py-2 rounded-lg bg-white/[0.06] hover:bg-white/[0.12] text-white text-xs font-medium transition-colors cursor-pointer"
+              >
+                Close
               </button>
             </div>
           </div>
         ) : (
-          <div className="space-y-6">
-            {/* Header */}
-            <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] font-mono text-[#38bdf8] mb-3">
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>THE SWAFFY 14-DAY PILOT</span>
+          <div className="space-y-5">
+            <div className="pr-8">
+              <div className="text-[11px] font-mono uppercase tracking-widest text-[#38bdf8] mb-1.5">
+                Start a Conversation
               </div>
-              <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-                Start Your 14-Day Pilot.
+              <h3 id="conversation-modal-title" className="text-2xl font-bold text-white tracking-tight">
+                {heading || "Tell us what you are building."}
               </h3>
-              <p className="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed">
-                Connect directly with SWAFFY leadership to map out your highest-impact opportunity and begin our focused 14-day engagement.
+              <p className="text-xs sm:text-sm text-slate-400 mt-1.5 leading-relaxed">
+                {subheading ||
+                  "Share your business goals, bottlenecks, or software requirements and our team will respond directly."}
               </p>
             </div>
 
-            {/* Direct Booking Fast Path */}
-            <div className="p-4 rounded-2xl bg-[#07090e] border border-[#2563eb]/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-              <div className="space-y-0.5">
-                <div className="text-xs font-bold text-white flex items-center gap-1.5">
-                  <Calendar className="w-4 h-4 text-[#38bdf8]" />
-                  <span>Immediate Calendar Access</span>
-                </div>
-                <div className="text-[11px] text-slate-400">
-                  Select a live 30-min strategy window directly on Cal.com
-                </div>
-              </div>
-              <button
-                onClick={openCalDirect}
-                className="px-4 py-2 rounded-xl bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-xs font-semibold tracking-wide flex items-center gap-1.5 shadow-md shadow-[#2563eb]/20 cursor-pointer flex-shrink-0"
+            {/* Direct Fast Paths: Cal.com & WhatsApp */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <a
+                href={SWAFFY_CONTACT.calUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-between gap-2 p-3 rounded-xl bg-[#06080c] border border-white/10 hover:border-[#2563eb]/50 transition-colors group"
               >
-                <span>Open Calendar</span>
-                <ArrowRight className="w-3 h-3" />
-              </button>
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <Calendar className="w-4 h-4 text-[#38bdf8] flex-shrink-0" />
+                  <div className="min-w-0">
+                    <div className="text-xs font-semibold text-white truncate">Book Strategy Call</div>
+                    <div className="text-[11px] text-slate-400 truncate">30-min Cal.com window</div>
+                  </div>
+                </div>
+                <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-white group-hover:translate-x-0.5 transition-all flex-shrink-0" />
+              </a>
+
+              <a
+                href={SWAFFY_CONTACT.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-between gap-2 p-3 rounded-xl bg-[#06080c] border border-white/10 hover:border-emerald-500/40 transition-colors group"
+              >
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <MessageSquare className="w-4 h-4 text-emerald-400 flex-shrink-0" />
+                  <div className="min-w-0">
+                    <div className="text-xs font-semibold text-white truncate">Chat on WhatsApp</div>
+                    <div className="text-[11px] text-slate-400 truncate">{SWAFFY_CONTACT.phoneDisplay}</div>
+                  </div>
+                </div>
+                <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-white group-hover:translate-x-0.5 transition-all flex-shrink-0" />
+              </a>
             </div>
 
-            <div className="relative flex items-center justify-center">
-              <div className="border-t border-white/5 w-full" />
-              <span className="bg-[#0d111a] px-3 text-[10px] font-mono uppercase tracking-wider text-slate-400 absolute">
-                Or submit a pilot brief
+            <div className="relative flex items-center justify-center py-1">
+              <div className="border-t border-white/[0.08] w-full" />
+              <span className="bg-[#0b0f17] px-3 text-[10px] font-mono uppercase tracking-wider text-slate-500 absolute">
+                Or send a brief
               </span>
             </div>
 
             {error && (
-              <div className="p-3 rounded-xl bg-red-500/15 border border-red-500/30 text-red-300 text-xs">
+              <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-red-300 text-xs">
                 {error}
               </div>
             )}
 
-            {/* Form */}
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <form onSubmit={handleSubmit} className="space-y-3.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div className="space-y-1">
-                  <label className="text-[11px] font-mono text-slate-300 uppercase">Your Name *</label>
+                  <label htmlFor="modal-name" className="text-[11px] font-mono text-slate-300 uppercase">
+                    Name *
+                  </label>
                   <input
+                    id="modal-name"
                     type="text"
                     required
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    placeholder="Rahul Sharma"
-                    className="w-full bg-[#07090e] border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder:text-slate-500 focus:border-[#2563eb] outline-none"
+                    placeholder="Your full name"
+                    className="w-full bg-[#06080c] border border-white/10 rounded-lg px-3.5 py-2.5 text-xs text-white placeholder:text-slate-500 focus:border-[#2563eb] outline-none"
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="text-[11px] font-mono text-slate-300 uppercase">Business Email *</label>
+                  <label htmlFor="modal-company" className="text-[11px] font-mono text-slate-300 uppercase">
+                    Company / Website
+                  </label>
                   <input
-                    type="email"
-                    required
-                    value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    placeholder="rahul@company.com"
-                    className="w-full bg-[#07090e] border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder:text-slate-500 focus:border-[#2563eb] outline-none"
+                    id="modal-company"
+                    type="text"
+                    value={formData.company}
+                    onChange={(e) => setFormData({ ...formData, company: e.target.value })}
+                    placeholder="Company name or URL"
+                    className="w-full bg-[#06080c] border border-white/10 rounded-lg px-3.5 py-2.5 text-xs text-white placeholder:text-slate-500 focus:border-[#2563eb] outline-none"
                   />
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div className="space-y-1">
-                  <label className="text-[11px] font-mono text-slate-300 uppercase">Phone / WhatsApp</label>
+                  <label htmlFor="modal-email" className="text-[11px] font-mono text-slate-300 uppercase">
+                    Business Email *
+                  </label>
                   <input
+                    id="modal-email"
+                    type="email"
+                    required
+                    value={formData.email}
+                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                    placeholder="name@company.com"
+                    className="w-full bg-[#06080c] border border-white/10 rounded-lg px-3.5 py-2.5 text-xs text-white placeholder:text-slate-500 focus:border-[#2563eb] outline-none"
+                  />
+                </div>
+                <div className="space-y-1">
+                  <label htmlFor="modal-phone" className="text-[11px] font-mono text-slate-300 uppercase">
+                    Phone / WhatsApp
+                  </label>
+                  <input
+                    id="modal-phone"
                     type="tel"
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                     placeholder="+91 98765 43210"
-                    className="w-full bg-[#07090e] border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder:text-slate-500 focus:border-[#2563eb] outline-none"
-                  />
-                </div>
-                <div className="space-y-1">
-                  <label className="text-[11px] font-mono text-slate-300 uppercase">Company / Website</label>
-                  <input
-                    type="text"
-                    value={formData.company}
-                    onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                    placeholder="acme.com"
-                    className="w-full bg-[#07090e] border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder:text-slate-500 focus:border-[#2563eb] outline-none"
+                    className="w-full bg-[#06080c] border border-white/10 rounded-lg px-3.5 py-2.5 text-xs text-white placeholder:text-slate-500 focus:border-[#2563eb] outline-none"
                   />
                 </div>
               </div>
 
               <div className="space-y-1">
-                <label className="text-[11px] font-mono text-slate-300 uppercase">Current Business Bottlenecks & Goals</label>
+                <label htmlFor="modal-service" className="text-[11px] font-mono text-slate-300 uppercase">
+                  Area of Interest *
+                </label>
+                <select
+                  id="modal-service"
+                  value={formData.service}
+                  onChange={(e) => setFormData({ ...formData, service: e.target.value })}
+                  className="w-full bg-[#06080c] border border-white/10 rounded-lg px-3.5 py-2.5 text-xs text-white focus:border-[#2563eb] outline-none"
+                >
+                  {ALL_ENQUIRY_SERVICES.map((svc) => (
+                    <option key={svc} value={svc}>
+                      {svc}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="space-y-1">
+                <label htmlFor="modal-notes" className="text-[11px] font-mono text-slate-300 uppercase">
+                  Project Details *
+                </label>
                 <textarea
+                  id="modal-notes"
+                  required
                   rows={3}
                   value={formData.notes}
                   onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-                  placeholder="Outline the current challenge you want to address in the 14-day pilot..."
-                  className="w-full bg-[#07090e] border border-white/10 rounded-xl p-3 text-xs text-white placeholder:text-slate-500 focus:border-[#2563eb] outline-none resize-none"
+                  placeholder="Describe what you want to build, automate, or grow..."
+                  className="w-full bg-[#06080c] border border-white/10 rounded-lg p-3 text-xs text-white placeholder:text-slate-500 focus:border-[#2563eb] outline-none resize-none"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-3.5 rounded-xl bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-bold text-xs sm:text-sm tracking-wide shadow-lg shadow-[#2563eb]/25 flex items-center justify-center gap-2 cursor-pointer transition-all"
+                className="w-full py-3 rounded-lg bg-[#2563eb] hover:bg-[#1d4ed8] disabled:opacity-60 text-white font-semibold text-xs sm:text-sm tracking-wide flex items-center justify-center gap-2 cursor-pointer transition-colors"
               >
                 {loading ? (
                   <>
                     <Loader2 className="w-4 h-4 animate-spin" />
-                    <span>Submitting Application...</span>
+                    <span>Sending Enquiry...</span>
                   </>
                 ) : (
                   <>
-                    <span>Submit 14-Day Pilot Request</span>
+                    <span>Send Enquiry</span>
                     <Send className="w-3.5 h-3.5" />
                   </>
                 )}
