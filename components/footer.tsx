@@ -5,6 +5,7 @@ import Link from "next/link"
 import { Mail, Phone, MapPin, ArrowUp, MessageSquare } from "lucide-react"
 import { SwaffyLogo } from "@/components/swaffy-logo"
 import { NAV_LINKS, SWAFFY_CONTACT } from "@/lib/swaffy-data"
+import { Button } from "@/components/ui/button"
 
 export function Footer() {
   const currentYear = new Date().getFullYear()
@@ -23,7 +24,7 @@ export function Footer() {
               <SwaffyLogo size="sm" theme="dark" />
             </Link>
 
-            <p className="text-xs font-mono uppercase tracking-widest text-[#38bdf8]">
+            <p className="text-xs font-mono tracking-wide text-[#38bdf8]">
               Growth · Systems · Technology
             </p>
 
@@ -91,10 +92,10 @@ export function Footer() {
             <div className="space-y-2.5 text-sm">
               <a
                 href={`mailto:${SWAFFY_CONTACT.email}`}
-                className="flex items-center gap-2.5 hover:text-white transition-colors"
+                className="flex items-center gap-2.5 hover:text-white transition-colors min-w-0"
               >
                 <Mail className="w-4 h-4 text-[#38bdf8] flex-shrink-0" />
-                <span>{SWAFFY_CONTACT.email}</span>
+                <span className="break-all sm:break-normal">{SWAFFY_CONTACT.email}</span>
               </a>
               <a
                 href={SWAFFY_CONTACT.phoneHref}
@@ -121,25 +122,26 @@ export function Footer() {
         </div>
 
         {/* Bottom Row */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400 text-center sm:text-left">
           <div>© {currentYear} SWAFFY. All rights reserved.</div>
 
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
             <Link href="/solar-os" className="hover:text-slate-300 transition-colors">
               Swaffy Solar OS
             </Link>
             <Link href="/contact" className="hover:text-slate-300 transition-colors">
               Start an Enquiry
             </Link>
-            <button
+            <Button
               type="button"
+              variant="outline"
+              size="sm"
               onClick={scrollToTop}
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#0b0f17] border border-white/10 hover:border-white/20 text-slate-300 hover:text-white transition-colors cursor-pointer"
               aria-label="Back to top"
             >
               <span>Top</span>
               <ArrowUp className="w-3 h-3" />
-            </button>
+            </Button>
           </div>
         </div>
       </div>

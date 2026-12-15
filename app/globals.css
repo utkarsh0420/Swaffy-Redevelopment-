@@ -8,12 +8,12 @@
   --background: #06080c;
   --foreground: #f8fafc;
 
-  --surface: #0b0f17;
-  --surface-elevated: #111724;
-  --card: #0b0f17;
+  --surface: #101622;
+  --surface-elevated: #161f30;
+  --card: #101622;
   --card-foreground: #f8fafc;
 
-  --popover: #0b0f17;
+  --popover: #101622;
   --popover-foreground: #f8fafc;
 
   /* Official Brand Accents */
@@ -25,15 +25,15 @@
   --accent-sky: #38bdf8;
   --accent-navy: #17185b;
 
-  --secondary: #111724;
+  --secondary: #161f30;
   --secondary-foreground: #e2e8f0;
 
-  --muted: #0f141f;
+  --muted: #131a29;
   --muted-foreground: #94a3b8;
 
-  --border: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.14);
-  --input: #0b0f17;
+  --border: rgba(255, 255, 255, 0.14);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --input: #101622;
   --ring: #2563eb;
 
   --radius: 0.75rem;
@@ -75,6 +75,8 @@
     color-scheme: dark;
     background-color: #06080c;
     overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
   }
 
   body {
@@ -83,10 +85,27 @@
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     overflow-x: clip;
     min-height: 100vh;
+    min-height: 100dvh;
     width: 100%;
     position: relative;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  a,
+  button,
+  input,
+  select,
+  textarea {
+    touch-action: manipulation;
+  }
+
+  img,
+  video,
+  canvas,
+  svg {
+    max-width: 100%;
   }
 
   a:focus-visible,
@@ -115,21 +134,25 @@
 
 /* Architectural Surfaces & Precision Grids */
 .surface-panel {
-  background: #0b0f17;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.04);
+  background: #101622;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.07),
+    0 1px 2px 0 rgba(0, 0, 0, 0.35);
 }
 
 .surface-panel-interactive {
-  background: #0b0f17;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.04);
+  background: #101622;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.07),
+    0 1px 2px 0 rgba(0, 0, 0, 0.35);
   transition: border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .surface-panel-interactive:hover {
-  border-color: rgba(255, 255, 255, 0.16);
-  background: #0f141f;
+  border-color: rgba(255, 255, 255, 0.24);
+  background: #161f30;
 }
 
 .bg-architectural-grid {
@@ -145,6 +168,7 @@
 }
 
 .text-gradient-brand {
+  color: #bfdbfe;
   background: linear-gradient(135deg, #ffffff 35%, #bfdbfe 75%, #38bdf8 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;

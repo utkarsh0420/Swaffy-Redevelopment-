@@ -32,10 +32,10 @@ export function HowWeWorkSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="max-w-2xl space-y-3 mb-14">
-            <div className="text-[11px] font-mono uppercase tracking-widest text-[#38bdf8]">
+            <div className="text-xs font-mono uppercase tracking-widest text-[#38bdf8]">
               How We Work
             </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-bold text-white tracking-[-0.025em] leading-[1.12]">
+            <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-[-0.025em] leading-[1.12]">
               From identifying the problem to building the solution.
             </h2>
           </div>

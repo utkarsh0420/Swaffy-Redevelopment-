@@ -106,7 +106,7 @@ export function ContactContent() {
             <div className="text-[11px] font-mono uppercase tracking-widest text-[#38bdf8]">
               Contact Swaffy
             </div>
-            <h1 className="text-4xl sm:text-5xl lg:text-[52px] font-bold text-white tracking-[-0.03em] leading-[1.08]">
+            <h1 className="text-3xl sm:text-5xl lg:text-[52px] font-bold text-white tracking-[-0.03em] leading-[1.08]">
               Let&apos;s talk about what you&apos;re building.
             </h1>
             <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
@@ -123,7 +123,7 @@ export function ContactContent() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
             {/* Left: Verified Direct Channels */}
             <div className="lg:col-span-5 space-y-5">
-              <div className="surface-panel rounded-2xl p-6 sm:p-7 space-y-4">
+              <div className="surface-panel rounded-2xl p-5 sm:p-7 space-y-4">
                 <h2 className="text-lg font-bold text-white">Direct Contact</h2>
                 <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
                   Reach our team directly via email, phone, WhatsApp, or schedule a calendar window.
@@ -132,13 +132,13 @@ export function ContactContent() {
                 <div className="space-y-2.5 pt-1">
                   <a
                     href={`mailto:${SWAFFY_CONTACT.email}`}
-                    className="flex items-center gap-3.5 p-3.5 rounded-xl bg-[#06080c] border border-white/[0.08] hover:border-[#2563eb]/50 transition-colors group"
+                    className="flex items-center gap-3.5 p-3.5 rounded-xl bg-[#090d14] border border-white/[0.12] hover:border-[#38bdf8]/50 transition-colors group min-w-0 overflow-hidden"
                   >
                     <div className="w-9 h-9 rounded-lg bg-[#2563eb]/15 border border-[#2563eb]/30 flex items-center justify-center text-[#38bdf8] flex-shrink-0">
                       <Mail className="w-4 h-4" />
                     </div>
                     <div className="min-w-0">
-                      <div className="text-[10px] font-mono uppercase tracking-wider text-slate-500">
+                      <div className="text-[10px] font-mono uppercase tracking-wider text-slate-400">
                         Email
                       </div>
                       <div className="text-sm font-semibold text-white truncate group-hover:text-[#38bdf8] transition-colors">
@@ -149,13 +149,13 @@ export function ContactContent() {
 
                   <a
                     href={SWAFFY_CONTACT.phoneHref}
-                    className="flex items-center gap-3.5 p-3.5 rounded-xl bg-[#06080c] border border-white/[0.08] hover:border-[#2563eb]/50 transition-colors group"
+                    className="flex items-center gap-3.5 p-3.5 rounded-xl bg-[#090d14] border border-white/[0.12] hover:border-[#38bdf8]/50 transition-colors group"
                   >
                     <div className="w-9 h-9 rounded-lg bg-[#2563eb]/15 border border-[#2563eb]/30 flex items-center justify-center text-[#38bdf8] flex-shrink-0">
                       <Phone className="w-4 h-4" />
                     </div>
                     <div className="min-w-0">
-                      <div className="text-[10px] font-mono uppercase tracking-wider text-slate-500">
+                      <div className="text-[10px] font-mono uppercase tracking-wider text-slate-400">
                         Phone
                       </div>
                       <div className="text-sm font-semibold text-white truncate group-hover:text-[#38bdf8] transition-colors">
@@ -168,13 +168,13 @@ export function ContactContent() {
                     href={SWAFFY_CONTACT.whatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-3.5 p-3.5 rounded-xl bg-[#06080c] border border-white/[0.08] hover:border-emerald-500/40 transition-colors group"
+                    className="flex items-center gap-3.5 p-3.5 rounded-xl bg-[#090d14] border border-white/[0.12] hover:border-emerald-500/45 transition-colors group min-w-0 overflow-hidden"
                   >
                     <div className="w-9 h-9 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 flex-shrink-0">
                       <MessageSquare className="w-4 h-4" />
                     </div>
                     <div className="min-w-0">
-                      <div className="text-[10px] font-mono uppercase tracking-wider text-slate-500">
+                      <div className="text-[10px] font-mono uppercase tracking-wider text-slate-400">
                         WhatsApp
                       </div>
                       <div className="text-sm font-semibold text-white truncate group-hover:text-emerald-300 transition-colors">
@@ -183,12 +183,12 @@ export function ContactContent() {
                     </div>
                   </a>
 
-                  <div className="flex items-center gap-3.5 p-3.5 rounded-xl bg-[#06080c] border border-white/[0.08]">
-                    <div className="w-9 h-9 rounded-lg bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-[#38bdf8] flex-shrink-0">
+                  <div className="flex items-center gap-3.5 p-3.5 rounded-xl bg-[#090d14] border border-white/[0.12]">
+                    <div className="w-9 h-9 rounded-lg bg-white/[0.04] border border-white/[0.1] flex items-center justify-center text-[#38bdf8] flex-shrink-0">
                       <MapPin className="w-4 h-4" />
                     </div>
                     <div className="min-w-0">
-                      <div className="text-[10px] font-mono uppercase tracking-wider text-slate-500">
+                      <div className="text-[10px] font-mono uppercase tracking-wider text-slate-400">
                         Location
                       </div>
                       <div className="text-sm font-semibold text-white">
@@ -200,7 +200,7 @@ export function ContactContent() {
               </div>
 
               {/* Cal.com Booking Card */}
-              <div className="surface-panel rounded-2xl p-6 sm:p-7 space-y-4">
+              <div className="surface-panel rounded-2xl p-5 sm:p-7 space-y-4">
                 <div className="flex items-center gap-2 text-xs font-mono text-[#38bdf8]">
                   <Calendar className="w-4 h-4" />
                   <span>Direct Calendar</span>
@@ -224,7 +224,7 @@ export function ContactContent() {
 
             {/* Right: Enquiry Form (Preserved Web3Forms Integration) */}
             <div className="lg:col-span-7">
-              <div className="surface-panel rounded-2xl p-6 sm:p-9 space-y-6">
+              <div className="surface-panel rounded-2xl p-5 sm:p-9 space-y-6">
                 <div>
                   <h2 className="text-2xl font-bold text-white tracking-tight">Project Enquiry</h2>
                   <p className="text-xs sm:text-sm text-slate-400 mt-1">
@@ -267,7 +267,7 @@ export function ContactContent() {
                         value={formData.name}
                         onChange={(e) => handleChange("name", e.target.value)}
                         placeholder="Your full name"
-                        className="w-full bg-[#06080c] border border-white/10 rounded-lg px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-[#2563eb] outline-none"
+                        className="w-full bg-[#06080c] border border-white/10 rounded-lg px-4 py-3 text-base sm:text-sm text-white placeholder:text-slate-500 focus:border-[#2563eb] outline-none"
                       />
                     </div>
 
@@ -284,7 +284,7 @@ export function ContactContent() {
                         value={formData.company}
                         onChange={(e) => handleChange("company", e.target.value)}
                         placeholder="Company name or website"
-                        className="w-full bg-[#06080c] border border-white/10 rounded-lg px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-[#2563eb] outline-none"
+                        className="w-full bg-[#06080c] border border-white/10 rounded-lg px-4 py-3 text-base sm:text-sm text-white placeholder:text-slate-500 focus:border-[#2563eb] outline-none"
                       />
                     </div>
                   </div>
@@ -304,7 +304,7 @@ export function ContactContent() {
                         value={formData.email}
                         onChange={(e) => handleChange("email", e.target.value)}
                         placeholder="name@company.com"
-                        className="w-full bg-[#06080c] border border-white/10 rounded-lg px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-[#2563eb] outline-none"
+                        className="w-full bg-[#06080c] border border-white/10 rounded-lg px-4 py-3 text-base sm:text-sm text-white placeholder:text-slate-500 focus:border-[#2563eb] outline-none"
                       />
                     </div>
 
@@ -321,7 +321,7 @@ export function ContactContent() {
                         value={formData.phone}
                         onChange={(e) => handleChange("phone", e.target.value)}
                         placeholder="+91 98765 43210"
-                        className="w-full bg-[#06080c] border border-white/10 rounded-lg px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-[#2563eb] outline-none"
+                        className="w-full bg-[#06080c] border border-white/10 rounded-lg px-4 py-3 text-base sm:text-sm text-white placeholder:text-slate-500 focus:border-[#2563eb] outline-none"
                       />
                     </div>
                   </div>
@@ -337,7 +337,7 @@ export function ContactContent() {
                       id="contact-service"
                       value={formData.service}
                       onChange={(e) => handleChange("service", e.target.value)}
-                      className="w-full bg-[#06080c] border border-white/10 rounded-lg px-4 py-3 text-sm text-white focus:border-[#2563eb] outline-none"
+                      className="w-full bg-[#06080c] border border-white/10 rounded-lg px-4 py-3 text-base sm:text-sm text-white focus:border-[#2563eb] outline-none"
                     >
                       {ALL_ENQUIRY_SERVICES.map((svc) => (
                         <option key={svc} value={svc}>
@@ -361,7 +361,7 @@ export function ContactContent() {
                       value={formData.message}
                       onChange={(e) => handleChange("message", e.target.value)}
                       placeholder="Tell us about your business, current bottlenecks, or what you want to build..."
-                      className="w-full bg-[#06080c] border border-white/10 rounded-lg p-4 text-sm text-white placeholder:text-slate-500 focus:border-[#2563eb] outline-none resize-none"
+                      className="w-full bg-[#06080c] border border-white/10 rounded-lg p-4 text-base sm:text-sm text-white placeholder:text-slate-500 focus:border-[#2563eb] outline-none resize-none"
                     />
                   </div>
 

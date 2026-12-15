@@ -278,7 +278,7 @@ export function SolarOsContent() {
               <span>Swaffy Solar OS · Product</span>
             </div>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-[56px] font-bold text-white tracking-[-0.03em] leading-[1.07] text-balance">
+            <h1 className="text-3xl sm:text-5xl lg:text-[56px] font-bold text-white tracking-[-0.03em] leading-[1.07] text-balance">
               Swaffy Solar OS — The operating system for{" "}
               <span className="text-gradient-brand">solar businesses.</span>
             </h1>
@@ -327,14 +327,14 @@ export function SolarOsContent() {
 
             {/* Honest Development Status Banner */}
             <div className="pt-4">
-              <div className="inline-flex flex-wrap items-center gap-3 px-4 py-2.5 rounded-xl bg-[#0b0f17] border border-white/[0.08] text-xs text-slate-300">
+              <div className="inline-flex flex-wrap items-center gap-2.5 sm:gap-3 px-4 py-2.5 rounded-xl bg-[#0b0f17] border border-white/[0.08] text-xs text-slate-300">
                 <span className="inline-flex items-center gap-1.5 font-mono text-emerald-300">
-                  <CheckCircle2 className="w-3.5 h-3.5" />
+                  <CheckCircle2 className="w-3.5 h-3.5 flex-shrink-0" />
                   Core modules available today
                 </span>
-                <span className="text-slate-600">·</span>
+                <span className="text-slate-600 hidden sm:inline">·</span>
                 <span className="inline-flex items-center gap-1.5 font-mono text-[#38bdf8]">
-                  <Clock className="w-3.5 h-3.5" />
+                  <Clock className="w-3.5 h-3.5 flex-shrink-0" />
                   Workflow &amp; quotation layers in active development
                 </span>
               </div>
@@ -364,14 +364,14 @@ export function SolarOsContent() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
             {SOLAR_PROBLEMS.map((problem) => (
               <div key={problem.code} className="surface-panel rounded-xl p-5 space-y-2.5">
-                <div className="text-[11px] font-mono text-slate-500">FRICTION {problem.code}</div>
+                <div className="text-[11px] font-mono text-slate-400">FRICTION {problem.code}</div>
                 <h3 className="text-base font-semibold text-white">{problem.title}</h3>
-                <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                <p className="text-xs sm:text-sm text-slate-300/90 leading-relaxed">
                   {problem.detail}
                 </p>
               </div>
             ))}
-            <div className="surface-panel rounded-xl p-5 flex flex-col justify-between bg-[#0f141f] border-[#2563eb]/30">
+            <div className="surface-panel rounded-xl p-5 flex flex-col justify-between bg-[#131c2e] border-[#38bdf8]/35">
               <div className="space-y-2">
                 <div className="text-[11px] font-mono text-[#38bdf8]">THE SOLAR OS APPROACH</div>
                 <h3 className="text-base font-semibold text-white">
@@ -429,8 +429,8 @@ export function SolarOsContent() {
                     onClick={() => setActiveModuleIdx(idx)}
                     className={`text-left p-3.5 rounded-xl border transition-all cursor-pointer flex items-center justify-between gap-3 ${
                       isSelected
-                        ? "bg-[#111724] border-[#2563eb]/60"
-                        : "bg-[#0b0f17] border-white/[0.07] hover:border-white/[0.15]"
+                        ? "bg-[#162033] border-[#38bdf8]/55"
+                        : "bg-[#101622] border-white/[0.13] hover:border-white/[0.22] hover:bg-[#141c2b]"
                     }`}
                   >
                     <div className="flex items-center gap-3 min-w-0">
@@ -451,7 +451,7 @@ export function SolarOsContent() {
                       </div>
                     </div>
                     <span
-                      className={`text-[10px] font-mono px-2 py-0.5 rounded border flex-shrink-0 ${badge.classes}`}
+                      className={`text-[10px] font-mono px-2 py-0.5 rounded border flex-shrink-0 whitespace-nowrap ${badge.classes}`}
                     >
                       {mod.status === "In Development" ? "In Dev" : mod.status}
                     </span>
@@ -461,7 +461,7 @@ export function SolarOsContent() {
             </div>
 
             {/* Active Module Architectural Blueprint Panel */}
-            <div className="lg:col-span-7 surface-panel rounded-2xl p-6 sm:p-8 space-y-6">
+            <div className="lg:col-span-7 surface-panel rounded-2xl p-4 sm:p-8 space-y-6">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-white/[0.08]">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-xl bg-[#2563eb]/15 border border-[#2563eb]/35 flex items-center justify-center text-[#38bdf8]">
@@ -477,7 +477,7 @@ export function SolarOsContent() {
                   </div>
                 </div>
                 <span
-                  className={`inline-flex items-center self-start sm:self-center text-[11px] font-mono px-2.5 py-1 rounded border ${
+                  className={`inline-flex items-center self-start sm:self-center text-[11px] font-mono px-2.5 py-1 rounded border flex-shrink-0 whitespace-nowrap ${
                     STATUS_BADGE[activeModule.status].classes
                   }`}
                 >
@@ -490,8 +490,8 @@ export function SolarOsContent() {
                 <p className="text-sm text-slate-400 leading-relaxed">{activeModule.description}</p>
               </div>
 
-              <div className="p-4 rounded-xl bg-[#06080c] border border-white/[0.07]">
-                <div className="text-[10px] font-mono uppercase tracking-wider text-slate-500 mb-1">
+              <div className="p-4 rounded-xl bg-[#090d14] border border-white/[0.12]">
+                <div className="text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-1">
                   Manual Friction Replaced
                 </div>
                 <div className="text-xs sm:text-sm text-slate-200">{activeModule.replaces}</div>
@@ -501,7 +501,7 @@ export function SolarOsContent() {
                 <div className="text-[10px] font-mono uppercase tracking-wider text-[#38bdf8]">
                   Module Data &amp; Workflow Structure
                 </div>
-                <div className="divide-y divide-white/[0.06] rounded-xl border border-white/[0.08] bg-[#06080c]">
+                <div className="divide-y divide-white/[0.08] rounded-xl border border-white/[0.12] bg-[#090d14]">
                   {activeModule.structure.map((row) => (
                     <div
                       key={row.label}
@@ -520,7 +520,7 @@ export function SolarOsContent() {
                   {activeModule.connectedTo.map((target) => (
                     <span
                       key={target}
-                      className="px-2 py-0.5 rounded bg-white/[0.04] border border-white/[0.08] text-slate-300"
+                      className="px-2 py-0.5 rounded bg-white/[0.04] border border-white/[0.08] text-slate-300 whitespace-nowrap"
                     >
                       {target}
                     </span>
@@ -560,10 +560,10 @@ export function SolarOsContent() {
           </Reveal>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
-            <div className="surface-panel rounded-2xl p-6 space-y-4">
-              <div className="flex items-center justify-between pb-3 border-b border-white/[0.08]">
+            <div className="surface-panel rounded-2xl p-5 sm:p-6 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/[0.08]">
                 <span className="text-sm font-bold text-white">Available Today</span>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded border border-emerald-500/25 bg-emerald-500/10 text-emerald-300">
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded border border-emerald-500/25 bg-emerald-500/10 text-emerald-300 flex-shrink-0 whitespace-nowrap">
                   Core Foundation
                 </span>
               </div>
@@ -591,10 +591,10 @@ export function SolarOsContent() {
               </ul>
             </div>
 
-            <div className="surface-panel rounded-2xl p-6 space-y-4">
-              <div className="flex items-center justify-between pb-3 border-b border-white/[0.08]">
+            <div className="surface-panel rounded-2xl p-5 sm:p-6 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/[0.08]">
                 <span className="text-sm font-bold text-white">In Active Development</span>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded border border-[#38bdf8]/25 bg-[#38bdf8]/10 text-[#38bdf8]">
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded border border-[#38bdf8]/25 bg-[#38bdf8]/10 text-[#38bdf8] flex-shrink-0 whitespace-nowrap">
                   Current Sprint
                 </span>
               </div>
@@ -614,10 +614,10 @@ export function SolarOsContent() {
               </ul>
             </div>
 
-            <div className="surface-panel rounded-2xl p-6 space-y-4">
-              <div className="flex items-center justify-between pb-3 border-b border-white/[0.08]">
+            <div className="surface-panel rounded-2xl p-5 sm:p-6 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/[0.08]">
                 <span className="text-sm font-bold text-white">Planned Roadmap</span>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded border border-white/15 bg-white/[0.05] text-slate-300">
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded border border-white/15 bg-white/[0.05] text-slate-300 flex-shrink-0 whitespace-nowrap">
                   Upcoming
                 </span>
               </div>
@@ -643,7 +643,7 @@ export function SolarOsContent() {
       {/* Product CTA */}
       <section className="py-20 sm:py-24 bg-[#06080c]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="surface-panel rounded-2xl p-8 sm:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div className="surface-panel rounded-2xl p-6 sm:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
             <div className="max-w-2xl space-y-3">
               <div className="text-[11px] font-mono uppercase tracking-widest text-[#38bdf8]">
                 Swaffy Solar OS

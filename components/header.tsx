@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation"
 import { ArrowRight, Menu, X } from "lucide-react"
 import { SwaffyLogo } from "@/components/swaffy-logo"
 import { NAV_LINKS } from "@/lib/swaffy-data"
+import { Button } from "@/components/ui/button"
 
 interface HeaderProps {
   onOpenConversation?: () => void
@@ -29,6 +30,15 @@ export function Header({ onOpenConversation }: HeaderProps) {
     setIsMenuOpen(false)
   }, [pathname])
 
+  useEffect(() => {
+    if (!isMenuOpen) return
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsMenuOpen(false)
+    }
+    window.addEventListener("keydown", handleKeyDown)
+    return () => window.removeEventListener("keydown", handleKeyDown)
+  }, [isMenuOpen])
+
   const handleStartConversation = () => {
     setIsMenuOpen(false)
     if (onOpenConversation) {
@@ -43,7 +53,7 @@ export function Header({ onOpenConversation }: HeaderProps) {
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 ${
         isScrolled
           ? "bg-[#06080c]/90 backdrop-blur-xl border-b border-white/[0.08]"
-          : "bg-[#06080c]/40 backdrop-blur-sm border-b border-transparent"
+          : "bg-[#06080c]/95 backdrop-blur-sm border-b border-transparent"
       }`}
     >
       <a
@@ -53,17 +63,17 @@ export function Header({ onOpenConversation }: HeaderProps) {
         Skip to main content
       </a>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-3 lg:gap-6">
         <Link
           href="/"
-          className="flex items-center gap-2.5 focus:outline-none group"
+          className="flex items-center gap-2.5 focus:outline-none group flex-shrink-0"
           aria-label="SWAFFY Home"
         >
           <SwaffyLogo size="sm" theme="dark" />
         </Link>
 
         {/* Desktop Navigation */}
-        <nav aria-label="Primary Navigation" className="hidden md:flex items-center gap-1">
+        <nav aria-label="Primary Navigation" className="hidden md:flex items-center gap-0.5 lg:gap-1">
           {NAV_LINKS.map((link) => {
             const isActive =
               link.href === "/" ? pathname === "/" : pathname?.startsWith(link.href)
@@ -71,7 +81,7 @@ export function Header({ onOpenConversation }: HeaderProps) {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`px-3.5 py-2 rounded-lg text-[13px] font-medium transition-colors relative ${
+                className={`px-2.5 lg:px-3.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors relative ${
                   isActive
                     ? "text-white bg-white/[0.06]"
                     : "text-slate-400 hover:text-white hover:bg-white/[0.03]"
@@ -90,31 +100,29 @@ export function Header({ onOpenConversation }: HeaderProps) {
 
         {/* Desktop CTA */}
         <div className="hidden md:flex items-center gap-3">
-          <button
-            type="button"
-            onClick={handleStartConversation}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-xs font-semibold tracking-wide transition-colors cursor-pointer group"
-          >
+          <Button type="button" onClick={handleStartConversation} className="group">
             <span>Start a Conversation</span>
-            <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-          </button>
+            <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+          </Button>
         </div>
 
         {/* Mobile Menu Toggle */}
-        <button
+        <Button
           type="button"
+          variant="outline"
+          size="icon"
           onClick={() => setIsMenuOpen((prev) => !prev)}
-          className="md:hidden p-2 rounded-lg bg-white/[0.05] border border-white/10 text-slate-300 hover:text-white cursor-pointer"
+          className="md:hidden min-w-[44px] min-h-[44px]"
           aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={isMenuOpen}
         >
           {isMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-        </button>
+        </Button>
       </div>
 
       {/* Mobile Navigation Drawer */}
       {isMenuOpen && (
-        <div className="md:hidden bg-[#06080c]/98 backdrop-blur-2xl border-b border-white/10 px-4 py-5">
+        <div className="md:hidden bg-[#06080c]/[0.98] backdrop-blur-2xl border-b border-white/10 px-4 py-5 max-h-[calc(100dvh-4rem)] overflow-y-auto">
           <nav aria-label="Mobile Navigation" className="flex flex-col gap-1">
             {NAV_LINKS.map((link) => {
               const isActive =
@@ -124,7 +132,7 @@ export function Header({ onOpenConversation }: HeaderProps) {
                   key={link.href}
                   href={link.href}
                   onClick={() => setIsMenuOpen(false)}
-                  className={`px-3 py-2.5 rounded-lg text-sm font-medium transition-colors flex items-center justify-between ${
+                  className={`px-3 py-3 rounded-lg text-sm font-medium transition-colors flex items-center justify-between ${
                     isActive
                       ? "bg-white/[0.07] text-white"
                       : "text-slate-300 hover:bg-white/[0.04] hover:text-white"
@@ -132,7 +140,7 @@ export function Header({ onOpenConversation }: HeaderProps) {
                 >
                   <span>{link.label}</span>
                   {link.href === "/solar-os" && (
-                    <span className="text-[10px] font-mono uppercase tracking-wider text-[#38bdf8]">
+                    <span className="text-xs font-mono uppercase tracking-wider text-[#38bdf8]">
                       Product
                     </span>
                   )}
@@ -140,14 +148,10 @@ export function Header({ onOpenConversation }: HeaderProps) {
               )
             })}
             <div className="pt-3 mt-2 border-t border-white/[0.08]">
-              <button
-                type="button"
-                onClick={handleStartConversation}
-                className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-sm font-semibold transition-colors cursor-pointer"
-              >
+              <Button type="button" onClick={handleStartConversation} className="w-full">
                 <span>Start a Conversation</span>
                 <ArrowRight className="w-4 h-4" />
-              </button>
+              </Button>
             </div>
           </nav>
         </div>

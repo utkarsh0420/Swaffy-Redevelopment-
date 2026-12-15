@@ -67,7 +67,7 @@ export function AboutContent() {
               About Swaffy
             </div>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-[56px] font-bold text-white tracking-[-0.03em] leading-[1.07] text-balance">
+            <h1 className="text-3xl sm:text-5xl lg:text-[56px] font-bold text-white tracking-[-0.03em] leading-[1.07] text-balance">
               We believe better businesses are built on{" "}
               <span className="text-gradient-brand">better systems.</span>
             </h1>
@@ -211,7 +211,7 @@ export function AboutContent() {
             ))}
           </div>
 
-          <div className="mt-12 surface-panel rounded-2xl p-8 sm:p-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+          <div className="mt-12 surface-panel rounded-2xl p-6 sm:p-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
             <div className="space-y-1.5">
               <h3 className="text-xl sm:text-2xl font-bold text-white">
                 Want to discuss what your business needs next?
@@ -223,7 +223,7 @@ export function AboutContent() {
             <button
               type="button"
               onClick={() => openConversation()}
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-sm font-semibold transition-colors cursor-pointer flex-shrink-0"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-sm font-semibold transition-colors cursor-pointer flex-shrink-0"
             >
               <span>Start a Conversation</span>
               <ArrowRight className="w-4 h-4" />

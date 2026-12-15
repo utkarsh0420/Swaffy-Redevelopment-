@@ -42,9 +42,9 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
 
   return (
     <ConversationContext.Provider value={{ openConversation, closeConversation }}>
-      <div className="min-h-screen flex flex-col bg-[#06080c] text-slate-100 selection:bg-[#2563eb] selection:text-white">
+      <div className="min-h-screen min-h-dvh flex flex-col bg-[#06080c] text-slate-100 selection:bg-[#2563eb] selection:text-white overflow-x-clip">
         <Header onOpenConversation={() => openConversation()} />
-        <div className="flex-1">{children}</div>
+        <div className="flex-1 min-w-0">{children}</div>
         <Footer />
         <ConversationModal
           isOpen={isOpen}

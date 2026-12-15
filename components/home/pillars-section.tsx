@@ -39,10 +39,10 @@ export function PillarsSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="max-w-3xl space-y-4 mb-14 sm:mb-16">
-            <div className="text-[11px] font-mono uppercase tracking-widest text-[#38bdf8]">
+            <div className="text-xs font-mono tracking-wide text-[#38bdf8]">
               More Than Just Marketing
             </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-bold text-white tracking-[-0.025em] leading-[1.12] text-balance">
+            <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-[-0.025em] leading-[1.12] text-balance">
               Growth is not just about getting more customers.{" "}
               <span className="text-slate-400">It&apos;s about building what happens next.</span>
             </h2>
@@ -50,11 +50,11 @@ export function PillarsSection() {
         </Reveal>
 
         <Reveal delay={0.08}>
-          <div className="grid grid-cols-1 lg:grid-cols-3 rounded-2xl border border-white/[0.08] bg-[#0b0f17] divide-y lg:divide-y-0 lg:divide-x divide-white/[0.08] overflow-hidden">
+          <div className="grid grid-cols-1 lg:grid-cols-3 rounded-2xl border border-white/[0.14] bg-[#101622] divide-y lg:divide-y-0 lg:divide-x divide-white/[0.12] overflow-hidden">
             {PILLARS.map((pillar) => {
               const Icon = pillar.icon
               return (
-                <div key={pillar.code} className="p-7 sm:p-9 flex flex-col justify-between gap-8">
+                <div key={pillar.code} className="p-6 sm:p-9 flex flex-col justify-between gap-8">
                   <div className="space-y-5">
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-mono font-semibold text-[#38bdf8]">
@@ -74,7 +74,7 @@ export function PillarsSection() {
                     </p>
                   </div>
 
-                  <p className="text-sm text-slate-400 leading-relaxed pt-5 border-t border-white/[0.06]">
+                  <p className="text-sm text-slate-300/90 leading-relaxed pt-5 border-t border-white/[0.1]">
                     {pillar.detail}
                   </p>
                 </div>

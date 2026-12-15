@@ -47,11 +47,16 @@ export function ConversationModal({
 
   useEffect(() => {
     if (!isOpen) return
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = "hidden"
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose()
     }
     window.addEventListener("keydown", handleKeyDown)
-    return () => window.removeEventListener("keydown", handleKeyDown)
+    return () => {
+      document.body.style.overflow = previousOverflow
+      window.removeEventListener("keydown", handleKeyDown)
+    }
   }, [isOpen, onClose])
 
   if (!isOpen) return null
@@ -107,24 +112,25 @@ export function ConversationModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto bg-black/80 backdrop-blur-sm"
+      className="fixed inset-0 z-50 overflow-y-auto bg-black/80 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-labelledby="conversation-modal-title"
       onClick={onClose}
     >
-      <div
-        className="relative w-full max-w-xl rounded-2xl bg-[#0b0f17] border border-white/12 p-6 sm:p-8 shadow-2xl text-left my-8"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <button
-          type="button"
-          onClick={onClose}
-          className="absolute top-5 right-5 p-2 rounded-lg bg-white/[0.04] hover:bg-white/[0.1] text-slate-400 hover:text-white transition-colors cursor-pointer"
-          aria-label="Close enquiry dialog"
+      <div className="min-h-full flex items-center justify-center p-3 sm:p-6">
+        <div
+          className="relative w-full max-w-xl rounded-2xl bg-[#0b0f17] border border-white/12 p-5 sm:p-8 shadow-2xl text-left my-auto"
+          onClick={(e) => e.stopPropagation()}
         >
-          <X className="w-4 h-4" />
-        </button>
+          <button
+            type="button"
+            onClick={onClose}
+            className="absolute top-4 right-4 sm:top-5 sm:right-5 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg bg-white/[0.04] hover:bg-white/[0.1] text-slate-400 hover:text-white transition-colors cursor-pointer"
+            aria-label="Close enquiry dialog"
+          >
+            <X className="w-4 h-4" />
+          </button>
 
         {success ? (
           <div className="text-center py-8 space-y-4">
@@ -232,7 +238,7 @@ export function ConversationModal({
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     placeholder="Your full name"
-                    className="w-full bg-[#06080c] border border-white/10 rounded-lg px-3.5 py-2.5 text-xs text-white placeholder:text-slate-500 focus:border-[#2563eb] outline-none"
+                    className="w-full bg-[#06080c] border border-white/10 rounded-lg px-3.5 py-2.5 text-base sm:text-xs text-white placeholder:text-slate-500 focus:border-[#2563eb] outline-none"
                   />
                 </div>
                 <div className="space-y-1">
@@ -245,7 +251,7 @@ export function ConversationModal({
                     value={formData.company}
                     onChange={(e) => setFormData({ ...formData, company: e.target.value })}
                     placeholder="Company name or URL"
-                    className="w-full bg-[#06080c] border border-white/10 rounded-lg px-3.5 py-2.5 text-xs text-white placeholder:text-slate-500 focus:border-[#2563eb] outline-none"
+                    className="w-full bg-[#06080c] border border-white/10 rounded-lg px-3.5 py-2.5 text-base sm:text-xs text-white placeholder:text-slate-500 focus:border-[#2563eb] outline-none"
                   />
                 </div>
               </div>
@@ -262,7 +268,7 @@ export function ConversationModal({
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     placeholder="name@company.com"
-                    className="w-full bg-[#06080c] border border-white/10 rounded-lg px-3.5 py-2.5 text-xs text-white placeholder:text-slate-500 focus:border-[#2563eb] outline-none"
+                    className="w-full bg-[#06080c] border border-white/10 rounded-lg px-3.5 py-2.5 text-base sm:text-xs text-white placeholder:text-slate-500 focus:border-[#2563eb] outline-none"
                   />
                 </div>
                 <div className="space-y-1">
@@ -275,7 +281,7 @@ export function ConversationModal({
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                     placeholder="+91 98765 43210"
-                    className="w-full bg-[#06080c] border border-white/10 rounded-lg px-3.5 py-2.5 text-xs text-white placeholder:text-slate-500 focus:border-[#2563eb] outline-none"
+                    className="w-full bg-[#06080c] border border-white/10 rounded-lg px-3.5 py-2.5 text-base sm:text-xs text-white placeholder:text-slate-500 focus:border-[#2563eb] outline-none"
                   />
                 </div>
               </div>
@@ -288,7 +294,7 @@ export function ConversationModal({
                   id="modal-service"
                   value={formData.service}
                   onChange={(e) => setFormData({ ...formData, service: e.target.value })}
-                  className="w-full bg-[#06080c] border border-white/10 rounded-lg px-3.5 py-2.5 text-xs text-white focus:border-[#2563eb] outline-none"
+                  className="w-full bg-[#06080c] border border-white/10 rounded-lg px-3.5 py-2.5 text-base sm:text-xs text-white focus:border-[#2563eb] outline-none"
                 >
                   {ALL_ENQUIRY_SERVICES.map((svc) => (
                     <option key={svc} value={svc}>
@@ -309,7 +315,7 @@ export function ConversationModal({
                   value={formData.notes}
                   onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
                   placeholder="Describe what you want to build, automate, or grow..."
-                  className="w-full bg-[#06080c] border border-white/10 rounded-lg p-3 text-xs text-white placeholder:text-slate-500 focus:border-[#2563eb] outline-none resize-none"
+                  className="w-full bg-[#06080c] border border-white/10 rounded-lg p-3 text-base sm:text-xs text-white placeholder:text-slate-500 focus:border-[#2563eb] outline-none resize-none"
                 />
               </div>
 
@@ -333,6 +339,7 @@ export function ConversationModal({
             </form>
           </div>
         )}
+        </div>
       </div>
     </div>
   )

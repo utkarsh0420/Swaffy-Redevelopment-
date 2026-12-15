@@ -26,7 +26,7 @@ export function ServicesContent() {
             <div className="text-[11px] font-mono uppercase tracking-widest text-[#38bdf8]">
               Services & Capabilities
             </div>
-            <h1 className="text-4xl sm:text-5xl lg:text-[52px] font-bold text-white tracking-[-0.03em] leading-[1.08]">
+            <h1 className="text-3xl sm:text-5xl lg:text-[52px] font-bold text-white tracking-[-0.03em] leading-[1.08]">
               Acquisition, software, automation, and business systems—built as one architecture.
             </h1>
             <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
@@ -61,7 +61,7 @@ export function ServicesContent() {
           <section
             key={category.id}
             id={category.id}
-            className="py-20 sm:py-24 scroll-mt-20"
+            className="py-20 sm:py-24 scroll-mt-20 sm:scroll-mt-24"
           >
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <Reveal>
@@ -87,7 +87,7 @@ export function ServicesContent() {
                         subheading: `Tell us what you want to solve within ${category.title.toLowerCase()}.`,
                       })
                     }
-                    className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-[#0b0f17] hover:bg-[#111724] border border-white/[0.12] text-xs sm:text-sm font-semibold text-white transition-colors cursor-pointer flex-shrink-0 group"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-[#0b0f17] hover:bg-[#111724] border border-white/[0.12] text-xs sm:text-sm font-semibold text-white transition-colors cursor-pointer flex-shrink-0 group"
                   >
                     <span>Discuss {category.title}</span>
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
@@ -108,10 +108,10 @@ export function ServicesContent() {
 
                       <div className="space-y-3 text-sm">
                         <div>
-                          <div className="text-[10px] font-mono uppercase tracking-wider text-slate-500 mb-1">
+                          <div className="text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-1">
                             Problem It Solves
                           </div>
-                          <p className="text-slate-400 leading-relaxed text-[13px]">
+                          <p className="text-slate-300/90 leading-relaxed text-[13px]">
                             {service.problem}
                           </p>
                         </div>
@@ -127,7 +127,7 @@ export function ServicesContent() {
                       </div>
                     </div>
 
-                    <div className="pt-4 border-t border-white/[0.06] space-y-3">
+                    <div className="pt-4 border-t border-white/[0.1] space-y-3">
                       <div>
                         <div className="text-[10px] font-mono uppercase tracking-wider text-emerald-400 mb-1">
                           Target Outcome
@@ -162,7 +162,7 @@ export function ServicesContent() {
       {/* Bottom Services CTA */}
       <section className="py-20 sm:py-24 border-t border-white/[0.08] bg-[#090d14]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="surface-panel rounded-2xl p-8 sm:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div className="surface-panel rounded-2xl p-6 sm:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
             <div className="max-w-2xl space-y-3">
               <div className="text-[11px] font-mono uppercase tracking-widest text-[#38bdf8]">
                 Custom Architecture

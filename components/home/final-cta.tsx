@@ -6,6 +6,7 @@ import { ArrowRight, MessageSquare } from "lucide-react"
 import { useConversation } from "@/components/site-shell"
 import { SWAFFY_CONTACT } from "@/lib/swaffy-data"
 import { Reveal } from "@/components/motion-reveal"
+import { Button } from "@/components/ui/button"
 
 export function FinalCtaSection() {
   const { openConversation } = useConversation()
@@ -14,8 +15,8 @@ export function FinalCtaSection() {
     <section className="py-24 sm:py-32 bg-[#06080c]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal>
-          <div className="surface-panel rounded-2xl p-8 sm:p-14 lg:p-16 text-center max-w-4xl mx-auto space-y-6">
-            <div className="text-[11px] font-mono uppercase tracking-widest text-[#38bdf8]">
+          <div className="surface-panel rounded-2xl p-6 sm:p-14 lg:p-16 text-center max-w-4xl mx-auto space-y-6">
+            <div className="text-xs font-mono uppercase tracking-widest text-[#38bdf8]">
               Next Step
             </div>
 
@@ -29,24 +30,25 @@ export function FinalCtaSection() {
             </p>
 
             <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
-              <button
+              <Button
                 type="button"
                 onClick={() => openConversation()}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-sm font-semibold transition-colors cursor-pointer group"
+                className="w-full sm:w-auto group"
               >
                 <span>Start a Conversation</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-              </button>
+              </Button>
 
-              <a
-                href={SWAFFY_CONTACT.whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-[#06080c] hover:bg-[#111724] border border-white/[0.12] text-slate-200 hover:text-white text-sm font-medium transition-colors"
-              >
-                <MessageSquare className="w-4 h-4 text-emerald-400" />
-                <span>WhatsApp Our Team</span>
-              </a>
+              <Button asChild variant="outline" className="w-full sm:w-auto">
+                <a
+                  href={SWAFFY_CONTACT.whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <MessageSquare className="w-4 h-4 text-emerald-400" />
+                  <span>WhatsApp Our Team</span>
+                </a>
+              </Button>
 
               <Link
                 href="/contact"

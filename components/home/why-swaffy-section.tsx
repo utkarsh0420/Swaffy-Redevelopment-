@@ -38,7 +38,7 @@ export function WhySwaffySection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <div className="lg:col-span-4 space-y-4">
             <Reveal>
-              <div className="text-[11px] font-mono uppercase tracking-widest text-[#38bdf8]">
+              <div className="text-xs font-mono uppercase tracking-widest text-[#38bdf8]">
                 Why Swaffy
               </div>
               <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-[-0.025em] leading-[1.14]">
@@ -55,7 +55,7 @@ export function WhySwaffySection() {
             {DIFFERENTIATORS.map((item) => (
               <div
                 key={item.title}
-                className="surface-panel rounded-xl p-6 space-y-2.5"
+                className="surface-panel rounded-xl p-5 sm:p-6 space-y-2.5"
               >
                 <div className="flex items-start gap-2.5">
                   <div className="w-5 h-5 rounded-md bg-[#2563eb]/15 border border-[#2563eb]/35 flex items-center justify-center text-[#38bdf8] mt-0.5 flex-shrink-0">
