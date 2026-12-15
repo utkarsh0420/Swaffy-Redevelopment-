@@ -52,8 +52,8 @@ export function Header({ onOpenConversation }: HeaderProps) {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 ${
         isScrolled
-          ? "bg-[#06080c]/90 backdrop-blur-xl border-b border-white/[0.08]"
-          : "bg-[#06080c]/95 backdrop-blur-sm border-b border-transparent"
+          ? "bg-[#090d14]/90 backdrop-blur-xl border-b border-white/[0.08]"
+          : "bg-[#090d14]/95 backdrop-blur-sm border-b border-transparent"
       }`}
     >
       <a

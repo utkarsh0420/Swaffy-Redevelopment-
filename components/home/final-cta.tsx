@@ -12,7 +12,7 @@ export function FinalCtaSection() {
   const { openConversation } = useConversation()
 
   return (
-    <section className="py-24 sm:py-32 bg-[#06080c]">
+    <section className="py-24 sm:py-32 bg-[#090d14]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="surface-panel rounded-2xl p-6 sm:p-14 lg:p-16 text-center max-w-4xl mx-auto space-y-6">

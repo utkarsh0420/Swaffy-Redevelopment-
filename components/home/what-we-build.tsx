@@ -18,7 +18,7 @@ export function WhatWeBuildSection() {
       : HOME_CAPABILITIES.filter((item) => item.category === selectedCategory)
 
   return (
-    <section id="what-we-build" className="py-24 sm:py-28 border-b border-white/[0.08] bg-[#06080c]">
+    <section id="what-we-build" className="py-24 sm:py-28 border-b border-white/[0.08] bg-[#090d14]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">

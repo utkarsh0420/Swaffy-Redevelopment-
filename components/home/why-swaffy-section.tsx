@@ -33,7 +33,7 @@ const DIFFERENTIATORS = [
 
 export function WhySwaffySection() {
   return (
-    <section className="py-24 sm:py-28 border-b border-white/[0.08] bg-[#06080c]">
+    <section className="py-24 sm:py-28 border-b border-white/[0.08] bg-[#090d14]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <div className="lg:col-span-4 space-y-4">

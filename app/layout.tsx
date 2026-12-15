@@ -54,7 +54,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#06080c",
+  themeColor: "#090d14",
   width: "device-width",
   initialScale: 1,
 }
@@ -84,7 +84,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`font-sans ${GeistSans.variable} ${GeistMono.variable} bg-[#06080c] text-slate-100 antialiased`}
+        className={`font-sans ${GeistSans.variable} ${GeistMono.variable} bg-[#090d14] text-slate-100 antialiased`}
       >
         <script
           type="application/ld+json"
@@ -92,7 +92,7 @@ export default function RootLayout({
         />
         <Suspense
           fallback={
-            <div className="min-h-screen bg-[#06080c] text-slate-400 flex items-center justify-center text-xs font-mono">
+            <div className="min-h-screen bg-[#090d14] text-slate-400 flex items-center justify-center text-xs font-mono">
               Loading SWAFFY...
             </div>
           }
