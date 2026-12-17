@@ -143,8 +143,8 @@ export default function RadialOrbitalTimeline({
     const angle = ((index / total) * 360 + rotationAngle) % 360;
     const radian = (angle * Math.PI) / 180;
 
-    const x = effectiveRadius * Math.cos(radian) + centerOffset.x;
-    const y = effectiveRadius * Math.sin(radian) + centerOffset.y;
+    const x = Number((effectiveRadius * Math.cos(radian) + centerOffset.x).toFixed(2));
+    const y = Number((effectiveRadius * Math.sin(radian) + centerOffset.y).toFixed(2));
 
     const zIndex = Math.round(100 + 50 * Math.cos(radian));
     const opacity = 1;

@@ -9,8 +9,10 @@ export const SWAFFY_CONTACT = {
   calUrl: "https://cal.com/swaffyteam/30min?overlayCalendar=true",
   location: "Pune, Maharashtra, India",
   web3formsUrl: "https://api.web3forms.com/submit",
-  web3formsAccessKey: "53629de3-2da0-4a04-b4fa-bea10777e428",
-  siteUrl: "https://swaffy.com",
+  web3formsAccessKey:
+    process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY ??
+    "53629de3-2da0-4a04-b4fa-bea10777e428",
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://swaffy.com",
 } as const
 
 export const NAV_LINKS = [

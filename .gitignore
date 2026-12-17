@@ -18,6 +18,11 @@ yarn-error.log*
 
 # env files
 .env*
+!.env.example
+
+# OS files
+.DS_Store
+Thumbs.db
 
 # vercel
 .vercel
