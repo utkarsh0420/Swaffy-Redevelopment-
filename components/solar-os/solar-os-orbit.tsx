@@ -208,7 +208,7 @@ export function SolarOsOrbit({ onRequestDemo }: SolarOsOrbitProps) {
   }
 
   return (
-    <section className="py-20 sm:py-24 border-b border-white/[0.08] bg-[#070b12] relative overflow-hidden">
+    <section className="py-20 sm:py-24 border-b border-slate-200 dark:border-white/[0.08] bg-slate-100/70 dark:bg-[#070b12] relative overflow-hidden">
       {/* Subtle radial glow behind orbit */}
       <div
         className="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 w-[620px] h-[620px] rounded-full bg-[#2563eb]/[0.06] blur-3xl"
@@ -219,14 +219,14 @@ export function SolarOsOrbit({ onRequestDemo }: SolarOsOrbitProps) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start lg:items-center">
           {/* Header Block */}
           <div className="lg:col-span-5 lg:col-start-1 lg:row-start-1 space-y-3">
-            <div className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.18em] text-[#38bdf8]">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+            <div className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.18em] text-sky-600 dark:text-[#38bdf8]">
+              <span className="w-2 h-2 rounded-full bg-emerald-500 dark:bg-emerald-400 animate-pulse" />
               <span>LIVE WORKSPACE · SOLAR OS</span>
             </div>
 
-            <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-[-0.025em] leading-[1.1] text-white">
+            <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-[-0.025em] leading-[1.1] text-slate-900 dark:text-white">
               Select Your
-              <span className="block font-normal text-slate-400 mt-1">
+              <span className="block font-normal text-slate-500 dark:text-slate-400 mt-1">
                 Workspace Portal
               </span>
             </h2>
@@ -238,7 +238,7 @@ export function SolarOsOrbit({ onRequestDemo }: SolarOsOrbitProps) {
           <div className="lg:col-span-5 lg:col-start-1 lg:row-start-2 order-3 lg:order-none space-y-6">
 
             {/* Active Portal / Operations Overview Card */}
-            <div className="rounded-2xl bg-[#0c121e]/95 border border-white/[0.1] p-5 sm:p-6 space-y-4 shadow-[0_12px_40px_rgba(0,0,0,0.35)]">
+            <div className="rounded-2xl bg-white dark:bg-[#0c121e]/95 border border-slate-200 dark:border-white/[0.1] p-5 sm:p-6 space-y-4 shadow-sm dark:shadow-[0_12px_40px_rgba(0,0,0,0.35)]">
               {activePortal ? (
                 <>
                   <div className="flex items-start justify-between gap-3">
@@ -249,21 +249,21 @@ export function SolarOsOrbit({ onRequestDemo }: SolarOsOrbitProps) {
                         <activePortal.icon className="w-4 h-4" />
                       </div>
                       <div className="min-w-0">
-                        <h3 className="text-base sm:text-lg font-bold text-white truncate">
+                        <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white truncate">
                           {activePortal.name}
                         </h3>
-                        <div className="text-[11px] font-mono text-slate-400">
+                        <div className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
                           {activePortal.viewsCount} live views · Key {activePortal.keyNum}
                         </div>
                       </div>
                     </div>
-                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-mono bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 flex-shrink-0">
+                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-mono bg-emerald-500/10 border border-emerald-500/30 dark:border-emerald-500/25 text-emerald-700 dark:text-emerald-300 flex-shrink-0">
                       <CheckCircle2 className="w-3 h-3" />
                       Available
                     </span>
                   </div>
 
-                  <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                     {activePortal.summary}
                   </p>
 
@@ -271,25 +271,25 @@ export function SolarOsOrbit({ onRequestDemo }: SolarOsOrbitProps) {
                     {activePortal.subWorkspaces.map((sub) => (
                       <div
                         key={sub}
-                        className="px-2.5 py-2 rounded-lg bg-[#080c14] border border-white/[0.07] text-[11px] text-slate-300 truncate"
+                        className="px-2.5 py-2 rounded-lg bg-slate-50 dark:bg-[#080c14] border border-slate-200 dark:border-white/[0.07] text-[11px] text-slate-700 dark:text-slate-300 truncate"
                       >
                         {sub}
                       </div>
                     ))}
                   </div>
 
-                  <div className="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.07]">
+                  <div className="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 dark:border-white/[0.07]">
                     <button
                       type="button"
                       onClick={clearSelection}
-                      className="text-xs font-mono text-slate-400 hover:text-white transition-colors cursor-pointer"
+                      className="text-xs font-mono text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white transition-colors cursor-pointer"
                     >
                       ← Back to all 7 portals
                     </button>
                     <button
                       type="button"
                       onClick={() => onRequestDemo(activePortal.name)}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#38bdf8] hover:text-white transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-600 hover:text-slate-900 dark:text-[#38bdf8] dark:hover:text-white transition-colors cursor-pointer"
                     >
                       <span>Walkthrough {activePortal.name}</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -299,25 +299,25 @@ export function SolarOsOrbit({ onRequestDemo }: SolarOsOrbitProps) {
               ) : (
                 <>
                   <div className="flex items-center justify-between gap-3">
-                    <h3 className="text-base sm:text-lg font-bold text-white">
+                    <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
                       Solar OS Operations
                     </h3>
-                    <span className="px-2.5 py-1 rounded-full text-[11px] font-mono bg-white/[0.06] border border-white/[0.1] text-slate-200">
+                    <span className="px-2.5 py-1 rounded-full text-[11px] font-mono bg-slate-100 dark:bg-white/[0.06] border border-slate-200 dark:border-white/[0.1] text-slate-700 dark:text-slate-200">
                       7 Portals
                     </span>
                   </div>
 
-                  <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
                     Point at or click any orbital module to inspect live sub-workspaces and
                     operational views across your solar business.
                   </p>
 
                   <div className="flex flex-wrap items-center gap-2 pt-1">
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-emerald-500/10 border border-emerald-500/25 text-emerald-300">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-emerald-500/10 border border-emerald-500/30 dark:border-emerald-500/25 text-emerald-700 dark:text-emerald-300">
                       <CheckCircle2 className="w-3 h-3" />
                       Ready to Use
                     </span>
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-[#2563eb]/15 border border-[#2563eb]/35 text-[#38bdf8]">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-blue-500/10 dark:bg-[#2563eb]/15 border border-blue-500/30 dark:border-[#2563eb]/35 text-blue-700 dark:text-[#38bdf8]">
                       <Shield className="w-3 h-3" />
                       Multi-Tenant RBAC
                     </span>
@@ -333,8 +333,8 @@ export function SolarOsOrbit({ onRequestDemo }: SolarOsOrbitProps) {
                 onClick={() => setFilterMode("all")}
                 className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${
                   filterMode === "all"
-                    ? "bg-white text-[#090d14] font-semibold"
-                    : "bg-[#0c121e] border border-white/[0.1] text-slate-300 hover:text-white"
+                    ? "bg-slate-900 text-white dark:bg-white dark:text-[#090d14] font-semibold"
+                    : "bg-white dark:bg-[#0c121e] border border-slate-200 dark:border-white/[0.1] text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"
                 }`}
               >
                 All Modules (7)
@@ -344,8 +344,8 @@ export function SolarOsOrbit({ onRequestDemo }: SolarOsOrbitProps) {
                 onClick={() => setFilterMode("available")}
                 className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${
                   filterMode === "available"
-                    ? "bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-semibold"
-                    : "bg-[#0c121e] border border-white/[0.1] text-slate-300 hover:text-white"
+                    ? "bg-emerald-500/15 border border-emerald-500/40 text-emerald-700 dark:text-emerald-300 font-semibold"
+                    : "bg-white dark:bg-[#0c121e] border border-slate-200 dark:border-white/[0.1] text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"
                 }`}
               >
                 Available to Use
@@ -355,8 +355,8 @@ export function SolarOsOrbit({ onRequestDemo }: SolarOsOrbitProps) {
                 onClick={() => setFilterMode("in-dev")}
                 className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${
                   filterMode === "in-dev"
-                    ? "bg-[#38bdf8]/20 border border-[#38bdf8]/40 text-[#38bdf8] font-semibold"
-                    : "bg-[#0c121e] border border-white/[0.1] text-slate-300 hover:text-white"
+                    ? "bg-sky-500/15 dark:bg-[#38bdf8]/20 border border-sky-500/40 dark:border-[#38bdf8]/40 text-sky-700 dark:text-[#38bdf8] font-semibold"
+                    : "bg-white dark:bg-[#0c121e] border border-slate-200 dark:border-white/[0.1] text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"
                 }`}
               >
                 Ongoing Updates
@@ -364,14 +364,14 @@ export function SolarOsOrbit({ onRequestDemo }: SolarOsOrbitProps) {
             </div>
 
             {/* Explicit Note: Available to use + ongoing development */}
-            <div className="rounded-xl bg-[#0c121e]/80 border border-[#38bdf8]/20 p-3.5 flex items-start gap-3">
+            <div className="rounded-xl bg-white dark:bg-[#0c121e]/80 border border-sky-500/25 dark:border-[#38bdf8]/20 p-3.5 flex items-start gap-3">
               {filterMode === "in-dev" ? (
-                <Sparkles className="w-4 h-4 text-[#38bdf8] mt-0.5 flex-shrink-0" />
+                <Sparkles className="w-4 h-4 text-sky-600 dark:text-[#38bdf8] mt-0.5 flex-shrink-0" />
               ) : (
-                <Clock className="w-4 h-4 text-[#38bdf8] mt-0.5 flex-shrink-0" />
+                <Clock className="w-4 h-4 text-sky-600 dark:text-[#38bdf8] mt-0.5 flex-shrink-0" />
               )}
-              <p className="text-xs text-slate-300 leading-relaxed">
-                <span className="font-semibold text-white">
+              <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                <span className="font-semibold text-slate-900 dark:text-white">
                   All 7 orbital services are live and available to use today.
                 </span>{" "}
                 Additional sub-modules and deeper workflow automations are under active
@@ -392,7 +392,7 @@ export function SolarOsOrbit({ onRequestDemo }: SolarOsOrbitProps) {
               />
               {/* Inner Subtle Ring */}
               <div
-                className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[48%] h-[48%] rounded-full border border-white/[0.14] pointer-events-none"
+                className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[48%] h-[48%] rounded-full border border-slate-300 dark:border-white/[0.14] pointer-events-none"
                 aria-hidden="true"
               />
 
@@ -416,7 +416,12 @@ export function SolarOsOrbit({ onRequestDemo }: SolarOsOrbitProps) {
                       y1={y1}
                       x2={x2}
                       y2={y2}
-                      stroke={isActive ? "rgba(56,189,248,0.65)" : "rgba(255,255,255,0.09)"}
+                      stroke="currentColor"
+                      className={
+                        isActive
+                          ? "text-sky-500/75 dark:text-[#38bdf8]/65"
+                          : "text-slate-300 dark:text-white/[0.09]"
+                      }
                       strokeWidth={isActive ? "1.6" : "1"}
                     />
                   )
@@ -427,15 +432,15 @@ export function SolarOsOrbit({ onRequestDemo }: SolarOsOrbitProps) {
               <button
                 type="button"
                 onClick={clearSelection}
-                className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-36 h-36 rounded-full bg-[#090e18] border border-[#38bdf8]/50 shadow-[0_0_45px_rgba(37,99,235,0.28)] flex flex-col items-center justify-center gap-1.5 z-10 cursor-pointer hover:border-[#38bdf8]/80 transition-all"
+                className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-36 h-36 rounded-full bg-white dark:bg-[#090e18] border border-sky-500/50 dark:border-[#38bdf8]/50 shadow-lg dark:shadow-[0_0_45px_rgba(37,99,235,0.28)] flex flex-col items-center justify-center gap-1.5 z-10 cursor-pointer hover:border-sky-600 dark:hover:border-[#38bdf8]/80 transition-all"
                 aria-label="Solar OS Constellation Hub"
               >
-                <div className="p-1 rounded-lg bg-[#0d1524] border border-white/10">
+                <div className="p-1 rounded-lg bg-slate-50 dark:bg-[#0d1524] border border-slate-200 dark:border-white/10">
                   <SwaffyLogo variant="mark" size="sm" />
                 </div>
                 <div className="text-center leading-tight">
-                  <div className="text-xs font-bold text-white">Solar OS</div>
-                  <div className="text-[9px] font-mono uppercase tracking-[0.16em] text-slate-400">
+                  <div className="text-xs font-bold text-slate-900 dark:text-white">Solar OS</div>
+                  <div className="text-[9px] font-mono uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400">
                     CONSTELLATION HUB
                   </div>
                 </div>
@@ -454,8 +459,8 @@ export function SolarOsOrbit({ onRequestDemo }: SolarOsOrbitProps) {
                     style={{ left: portal.pos.left, top: portal.pos.top }}
                     className={`absolute -translate-x-1/2 -translate-y-1/2 z-20 min-w-[138px] xl:min-w-[164px] px-2.5 py-2 xl:px-3 xl:py-2.5 rounded-xl border text-left transition-all duration-200 cursor-pointer flex items-center gap-2 xl:gap-2.5 backdrop-blur-md ${
                       isSelected
-                        ? `bg-[#121b2e] ${portal.accentColor} shadow-[0_8px_28px_rgba(37,99,235,0.25)] scale-[1.04]`
-                        : "bg-[#0c121e]/95 border-white/[0.11] hover:border-white/[0.25] hover:bg-[#11192b]"
+                        ? `bg-white dark:bg-[#121b2e] ${portal.accentColor} shadow-lg dark:shadow-[0_8px_28px_rgba(37,99,235,0.25)] scale-[1.04]`
+                        : "bg-white/95 dark:bg-[#0c121e]/95 border-slate-200 dark:border-white/[0.11] hover:border-slate-300 dark:hover:border-white/[0.25] hover:bg-slate-50 dark:hover:bg-[#11192b] shadow-xs dark:shadow-none"
                     } ${isDimmed ? "opacity-70" : "opacity-100"}`}
                   >
                     <div
@@ -464,10 +469,10 @@ export function SolarOsOrbit({ onRequestDemo }: SolarOsOrbitProps) {
                       <Icon className="w-4 h-4" />
                     </div>
                     <div className="min-w-0">
-                      <div className="text-xs font-semibold text-white whitespace-nowrap">
+                      <div className="text-xs font-semibold text-slate-900 dark:text-white whitespace-nowrap">
                         {portal.name}
                       </div>
-                      <div className="text-[10px] font-mono text-slate-400">
+                      <div className="text-[10px] font-mono text-slate-500 dark:text-slate-400">
                         {portal.viewsCount} views
                       </div>
                     </div>
@@ -486,7 +491,7 @@ export function SolarOsOrbit({ onRequestDemo }: SolarOsOrbitProps) {
                 />
                 {/* Inner Subtle Ring */}
                 <div
-                  className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[48%] h-[48%] rounded-full border border-white/[0.14] pointer-events-none"
+                  className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[48%] h-[48%] rounded-full border border-slate-300 dark:border-white/[0.14] pointer-events-none"
                   aria-hidden="true"
                 />
 
@@ -510,7 +515,12 @@ export function SolarOsOrbit({ onRequestDemo }: SolarOsOrbitProps) {
                         y1={y1}
                         x2={x2}
                         y2={y2}
-                        stroke={isActive ? "rgba(56,189,248,0.7)" : "rgba(255,255,255,0.12)"}
+                        stroke="currentColor"
+                        className={
+                          isActive
+                            ? "text-sky-500/75 dark:text-[#38bdf8]/70"
+                            : "text-slate-300 dark:text-white/[0.12]"
+                        }
                         strokeWidth={isActive ? "1.8" : "1"}
                       />
                     )
@@ -521,11 +531,11 @@ export function SolarOsOrbit({ onRequestDemo }: SolarOsOrbitProps) {
                 <button
                   type="button"
                   onClick={clearSelection}
-                  className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-20 h-20 rounded-full bg-[#090e18] border border-[#38bdf8]/50 shadow-[0_0_32px_rgba(37,99,235,0.28)] flex flex-col items-center justify-center gap-0.5 z-10 cursor-pointer active:scale-95 transition-transform"
+                  className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-20 h-20 rounded-full bg-white dark:bg-[#090e18] border border-sky-500/50 dark:border-[#38bdf8]/50 shadow-md dark:shadow-[0_0_32px_rgba(37,99,235,0.28)] flex flex-col items-center justify-center gap-0.5 z-10 cursor-pointer active:scale-95 transition-transform"
                   aria-label="Solar OS Constellation Hub"
                 >
                   <SwaffyLogo variant="mark" size="sm" />
-                  <div className="text-[10px] font-bold text-white leading-none mt-0.5">Solar OS</div>
+                  <div className="text-[10px] font-bold text-slate-900 dark:text-white leading-none mt-0.5">Solar OS</div>
                 </button>
 
                 {/* 7 Compact Orbital Nodes */}
@@ -546,8 +556,8 @@ export function SolarOsOrbit({ onRequestDemo }: SolarOsOrbitProps) {
                       aria-pressed={isSelected}
                       className={`absolute -translate-x-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full border flex items-center justify-center transition-all duration-200 cursor-pointer backdrop-blur-md ${
                         isSelected
-                          ? `bg-[#121b2e] ${portal.accentColor} shadow-[0_0_20px_rgba(56,189,248,0.35)] scale-110`
-                          : "bg-[#0c121e]/95 border-white/[0.16] active:scale-95"
+                          ? `bg-white dark:bg-[#121b2e] ${portal.accentColor} shadow-md dark:shadow-[0_0_20px_rgba(56,189,248,0.35)] scale-110`
+                          : "bg-white/95 dark:bg-[#0c121e]/95 border-slate-200 dark:border-white/[0.16] active:scale-95 shadow-xs dark:shadow-none"
                       } ${isDimmed ? "opacity-70" : "opacity-100"}`}
                     >
                       <Icon className={`w-4 h-4 ${portal.iconText}`} />
@@ -568,8 +578,8 @@ export function SolarOsOrbit({ onRequestDemo }: SolarOsOrbitProps) {
                       onClick={() => setSelectedId(isSelected ? null : portal.id)}
                       className={`px-2.5 py-1.5 rounded-lg border text-[11px] font-medium transition-colors cursor-pointer flex items-center gap-1.5 ${
                         isSelected
-                          ? `bg-[#121b2e] ${portal.accentColor} text-white`
-                          : "bg-[#0c121e] border-white/[0.1] text-slate-300"
+                          ? `bg-white dark:bg-[#121b2e] ${portal.accentColor} text-slate-900 dark:text-white shadow-xs dark:shadow-none`
+                          : "bg-white dark:bg-[#0c121e] border-slate-200 dark:border-white/[0.1] text-slate-600 dark:text-slate-300"
                       } ${isDimmed ? "opacity-70" : "opacity-100"}`}
                     >
                       <span className={`w-1.5 h-1.5 rounded-full ${portal.dotColor}`} />

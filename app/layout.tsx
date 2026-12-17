@@ -4,6 +4,7 @@ import { GeistSans } from "geist/font/sans"
 import { GeistMono } from "geist/font/mono"
 import { Analytics } from "@vercel/analytics/next"
 import { Suspense } from "react"
+import { ThemeProvider } from "@/components/theme-provider"
 import { SiteShell } from "@/components/site-shell"
 import { SWAFFY_CONTACT } from "@/lib/swaffy-data"
 import "./globals.css"
@@ -82,23 +83,30 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body
-        className={`font-sans ${GeistSans.variable} ${GeistMono.variable} bg-[#090d14] text-slate-100 antialiased`}
+        className={`font-sans ${GeistSans.variable} ${GeistMono.variable} bg-background text-foreground antialiased`}
       >
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
         />
-        <Suspense
-          fallback={
-            <div className="min-h-screen bg-[#090d14] text-slate-400 flex items-center justify-center text-xs font-mono">
-              Loading SWAFFY...
-            </div>
-          }
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="dark"
+          enableSystem={false}
+          disableTransitionOnChange
         >
-          <SiteShell>{children}</SiteShell>
-        </Suspense>
+          <Suspense
+            fallback={
+              <div className="min-h-screen bg-background text-muted-foreground flex items-center justify-center text-xs font-mono">
+                Loading SWAFFY...
+              </div>
+            }
+          >
+            <SiteShell>{children}</SiteShell>
+          </Suspense>
+        </ThemeProvider>
         <Analytics />
       </body>
     </html>

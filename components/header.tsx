@@ -7,6 +7,7 @@ import { ArrowRight, Menu, X } from "lucide-react"
 import { SwaffyLogo } from "@/components/swaffy-logo"
 import { NAV_LINKS } from "@/lib/swaffy-data"
 import { Button } from "@/components/ui/button"
+import { ThemeToggle } from "@/components/ui/theme-toggle"
 
 interface HeaderProps {
   onOpenConversation?: () => void
@@ -52,8 +53,8 @@ export function Header({ onOpenConversation }: HeaderProps) {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 ${
         isScrolled
-          ? "bg-[#090d14]/90 backdrop-blur-xl border-b border-white/[0.08]"
-          : "bg-[#090d14]/95 backdrop-blur-sm border-b border-transparent"
+          ? "bg-white/90 dark:bg-[#090d14]/90 backdrop-blur-xl border-b border-slate-200 dark:border-white/[0.08]"
+          : "bg-white/95 dark:bg-[#090d14]/95 backdrop-blur-sm border-b border-transparent"
       }`}
     >
       <a
@@ -69,7 +70,7 @@ export function Header({ onOpenConversation }: HeaderProps) {
           className="flex items-center gap-2.5 focus:outline-none group flex-shrink-0"
           aria-label="SWAFFY Home"
         >
-          <SwaffyLogo size="sm" theme="dark" />
+          <SwaffyLogo size="sm" theme="adaptive" />
         </Link>
 
         {/* Desktop Navigation */}
@@ -83,8 +84,8 @@ export function Header({ onOpenConversation }: HeaderProps) {
                 href={link.href}
                 className={`px-2.5 lg:px-3.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors relative ${
                   isActive
-                    ? "text-white bg-white/[0.06]"
-                    : "text-slate-400 hover:text-white hover:bg-white/[0.03]"
+                    ? "text-slate-900 bg-slate-900/[0.06] dark:text-white dark:bg-white/[0.06]"
+                    : "text-slate-600 hover:text-slate-900 hover:bg-slate-900/[0.04] dark:text-slate-400 dark:hover:text-white dark:hover:bg-white/[0.03]"
                 }`}
               >
                 <span className="flex items-center gap-1.5">
@@ -98,31 +99,35 @@ export function Header({ onOpenConversation }: HeaderProps) {
           })}
         </nav>
 
-        {/* Desktop CTA */}
+        {/* Desktop CTA & Theme Toggle */}
         <div className="hidden md:flex items-center gap-3">
+          <ThemeToggle />
           <Button type="button" onClick={handleStartConversation} className="group">
             <span>Start a Conversation</span>
             <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
           </Button>
         </div>
 
-        {/* Mobile Menu Toggle */}
-        <Button
-          type="button"
-          variant="outline"
-          size="icon"
-          onClick={() => setIsMenuOpen((prev) => !prev)}
-          className="md:hidden min-w-[44px] min-h-[44px]"
-          aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
-          aria-expanded={isMenuOpen}
-        >
-          {isMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-        </Button>
+        {/* Mobile Controls */}
+        <div className="flex md:hidden items-center gap-2">
+          <ThemeToggle />
+          <Button
+            type="button"
+            variant="outline"
+            size="icon"
+            onClick={() => setIsMenuOpen((prev) => !prev)}
+            className="min-w-[44px] min-h-[44px]"
+            aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={isMenuOpen}
+          >
+            {isMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </Button>
+        </div>
       </div>
 
       {/* Mobile Navigation Drawer */}
       {isMenuOpen && (
-        <div className="md:hidden bg-[#06080c]/[0.98] backdrop-blur-2xl border-b border-white/10 px-4 py-5 max-h-[calc(100dvh-4rem)] overflow-y-auto">
+        <div className="md:hidden bg-white/[0.98] dark:bg-[#06080c]/[0.98] backdrop-blur-2xl border-b border-slate-200 dark:border-white/10 px-4 py-5 max-h-[calc(100dvh-4rem)] overflow-y-auto">
           <nav aria-label="Mobile Navigation" className="flex flex-col gap-1">
             {NAV_LINKS.map((link) => {
               const isActive =
@@ -134,20 +139,20 @@ export function Header({ onOpenConversation }: HeaderProps) {
                   onClick={() => setIsMenuOpen(false)}
                   className={`px-3 py-3 rounded-lg text-sm font-medium transition-colors flex items-center justify-between ${
                     isActive
-                      ? "bg-white/[0.07] text-white"
-                      : "text-slate-300 hover:bg-white/[0.04] hover:text-white"
+                      ? "bg-slate-900/[0.06] text-slate-900 dark:bg-white/[0.07] dark:text-white"
+                      : "text-slate-700 hover:bg-slate-900/[0.04] hover:text-slate-900 dark:text-slate-300 dark:hover:bg-white/[0.04] dark:hover:text-white"
                   }`}
                 >
                   <span>{link.label}</span>
                   {link.href === "/solar-os" && (
-                    <span className="text-xs font-mono uppercase tracking-wider text-[#38bdf8]">
+                    <span className="text-xs font-mono uppercase tracking-wider text-[#0284c7] dark:text-[#38bdf8]">
                       Product
                     </span>
                   )}
                 </Link>
               )
             })}
-            <div className="pt-3 mt-2 border-t border-white/[0.08]">
+            <div className="pt-3 mt-2 border-t border-slate-200 dark:border-white/[0.08]">
               <Button type="button" onClick={handleStartConversation} className="w-full">
                 <span>Start a Conversation</span>
                 <ArrowRight className="w-4 h-4" />

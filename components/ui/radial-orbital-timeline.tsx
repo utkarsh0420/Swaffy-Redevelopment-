@@ -166,20 +166,20 @@ export default function RadialOrbitalTimeline({
   const getStatusStyles = (status: TimelineItem["status"]): string => {
     switch (status) {
       case "completed":
-        return "text-[#38bdf8] bg-[#38bdf8]/10 border-[#38bdf8]/30";
+        return "text-sky-700 bg-sky-500/10 border-sky-500/30 dark:text-[#38bdf8] dark:bg-[#38bdf8]/10 dark:border-[#38bdf8]/30";
       case "in-progress":
         return "text-white bg-[#2563eb] border-[#38bdf8]/40";
       case "pending":
-        return "text-slate-300 bg-[#161f30] border-white/15";
+        return "text-slate-600 bg-slate-100 border-slate-200 dark:text-slate-300 dark:bg-[#161f30] dark:border-white/15";
       default:
-        return "text-slate-300 bg-[#161f30] border-white/15";
+        return "text-slate-600 bg-slate-100 border-slate-200 dark:text-slate-300 dark:bg-[#161f30] dark:border-white/15";
     }
   };
 
   return (
     <div
       className={cn(
-        "w-full min-h-[400px] h-[100dvh] flex flex-col items-center justify-center bg-[#090d14] overflow-visible",
+        "w-full min-h-[400px] h-[100dvh] flex flex-col items-center justify-center bg-slate-50 dark:bg-[#090d14] overflow-visible",
         className
       )}
       ref={containerRef}
@@ -200,7 +200,7 @@ export default function RadialOrbitalTimeline({
               className="absolute w-24 h-24 rounded-full border border-[#2563eb]/20 animate-ping opacity-50"
               style={{ animationDelay: "0.5s" }}
             ></div>
-            <div className="w-12 h-12 rounded-full bg-[#090d14]/90 border border-white/15 backdrop-blur-md flex items-center justify-center">
+            <div className="w-12 h-12 rounded-full bg-white/95 dark:bg-[#090d14]/90 border border-slate-200 dark:border-white/15 backdrop-blur-md flex items-center justify-center">
               <SwaffyLogo variant="mark" size="sm" />
             </div>
           </div>
@@ -259,16 +259,16 @@ export default function RadialOrbitalTimeline({
                     isExpanded
                       ? "bg-[#2563eb] text-white"
                       : isRelated
-                      ? "bg-[#161f30] text-[#38bdf8]"
-                      : "bg-[#0c121e] text-[#38bdf8]"
+                      ? "bg-blue-50 text-sky-600 dark:bg-[#161f30] dark:text-[#38bdf8]"
+                      : "bg-white text-sky-600 dark:bg-[#0c121e] dark:text-[#38bdf8]"
                   }
                   border-2 
                   ${
                     isExpanded
                       ? "border-[#38bdf8] shadow-lg shadow-[#38bdf8]/35"
                       : isRelated
-                      ? "border-[#38bdf8]/80 animate-pulse"
-                      : "border-[#38bdf8]/40 shadow-[0_0_20px_rgba(37,99,235,0.22)] hover:border-[#38bdf8]/80"
+                      ? "border-sky-500/80 dark:border-[#38bdf8]/80 animate-pulse"
+                      : "border-sky-500/40 dark:border-[#38bdf8]/40 shadow-[0_0_20px_rgba(37,99,235,0.14)] dark:shadow-[0_0_20px_rgba(37,99,235,0.22)] hover:border-sky-500/80 dark:hover:border-[#38bdf8]/80"
                   }
                   transition-all duration-300 transform
                   ${isExpanded ? "scale-125" : ""}
@@ -286,7 +286,7 @@ export default function RadialOrbitalTimeline({
                   ${
                     isExpanded
                       ? "bg-[#2563eb]/90 border-[#38bdf8]/60 text-white scale-110 shadow-md"
-                      : "bg-[#0c121e]/95 border-white/[0.14] text-white shadow-sm"
+                      : "bg-white/95 border-slate-200 text-slate-900 dark:bg-[#0c121e]/95 dark:border-white/[0.14] dark:text-white shadow-sm"
                   }
                 `}
                 >
@@ -294,8 +294,8 @@ export default function RadialOrbitalTimeline({
                 </div>
 
                 {showCard && isExpanded && (
-                  <Card className="absolute top-20 left-1/2 -translate-x-1/2 w-[min(16rem,calc(100vw-2rem))] bg-[#101622]/95 backdrop-blur-xl border-white/[0.14] shadow-2xl shadow-[#2563eb]/15 overflow-visible">
-                    <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-px h-3 bg-[#38bdf8]/50"></div>
+                  <Card className="absolute top-20 left-1/2 -translate-x-1/2 w-[min(16rem,calc(100vw-2rem))] bg-white/95 dark:bg-[#101622]/95 backdrop-blur-xl border-slate-200 dark:border-white/[0.14] shadow-2xl shadow-slate-900/10 dark:shadow-[#2563eb]/15 overflow-visible">
+                    <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-px h-3 bg-sky-500/50 dark:bg-[#38bdf8]/50"></div>
                     <CardHeader className="pb-2">
                       <div className="flex justify-between items-center">
                         <Badge
@@ -309,26 +309,26 @@ export default function RadialOrbitalTimeline({
                             ? "IN PROGRESS"
                             : "PENDING"}
                         </Badge>
-                        <span className="text-xs font-mono text-slate-400">
+                        <span className="text-xs font-mono text-slate-500 dark:text-slate-400">
                           {item.date}
                         </span>
                       </div>
-                      <CardTitle className="text-sm mt-2 text-white">
+                      <CardTitle className="text-sm mt-2 text-slate-900 dark:text-white">
                         {item.title}
                       </CardTitle>
                     </CardHeader>
-                    <CardContent className="text-xs text-slate-300">
+                    <CardContent className="text-xs text-slate-600 dark:text-slate-300">
                       <p>{item.content}</p>
 
-                      <div className="mt-4 pt-3 border-t border-white/10">
+                      <div className="mt-4 pt-3 border-t border-slate-200 dark:border-white/10">
                         <div className="flex justify-between items-center text-xs mb-1">
-                          <span className="flex items-center text-slate-300">
-                            <Zap size={10} className="mr-1 text-[#38bdf8]" />
+                          <span className="flex items-center text-slate-600 dark:text-slate-300">
+                            <Zap size={10} className="mr-1 text-sky-600 dark:text-[#38bdf8]" />
                             Energy Level
                           </span>
-                          <span className="font-mono text-white">{item.energy}%</span>
+                          <span className="font-mono text-slate-900 dark:text-white">{item.energy}%</span>
                         </div>
-                        <div className="w-full h-1 bg-white/10 rounded-full overflow-hidden">
+                        <div className="w-full h-1 bg-slate-200 dark:bg-white/10 rounded-full overflow-hidden">
                           <div
                             className="h-full bg-gradient-to-r from-[#2563eb] to-[#38bdf8]"
                             style={{ width: `${item.energy}%` }}
@@ -337,10 +337,10 @@ export default function RadialOrbitalTimeline({
                       </div>
 
                       {item.relatedIds.length > 0 && (
-                        <div className="mt-4 pt-3 border-t border-white/10">
+                        <div className="mt-4 pt-3 border-t border-slate-200 dark:border-white/10">
                           <div className="flex items-center mb-2">
-                            <Link size={10} className="text-[#38bdf8] mr-1" />
-                            <h4 className="text-xs uppercase tracking-wider font-medium text-slate-400">
+                            <Link size={10} className="text-sky-600 dark:text-[#38bdf8] mr-1" />
+                            <h4 className="text-xs uppercase tracking-wider font-medium text-slate-500 dark:text-slate-400">
                               Connected Nodes
                             </h4>
                           </div>
@@ -354,7 +354,7 @@ export default function RadialOrbitalTimeline({
                                   key={relatedId}
                                   variant="outline"
                                   size="sm"
-                                  className="flex items-center h-6 px-2 py-0 text-xs rounded-md border-white/15 bg-[#090d14]/70 hover:bg-[#161f30] hover:border-[#38bdf8]/40 text-slate-200 hover:text-white transition-all"
+                                  className="flex items-center h-6 px-2 py-0 text-xs rounded-md border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 hover:text-slate-900 dark:border-white/15 dark:bg-[#090d14]/70 dark:hover:bg-[#161f30] dark:hover:border-[#38bdf8]/40 dark:text-slate-200 dark:hover:text-white transition-all"
                                   onClick={(e) => {
                                     e.stopPropagation();
                                     toggleItem(relatedId);
@@ -363,7 +363,7 @@ export default function RadialOrbitalTimeline({
                                   {relatedItem?.title}
                                   <ArrowRight
                                     size={8}
-                                    className="ml-1 text-white/60"
+                                    className="ml-1 text-slate-400 dark:text-white/60"
                                   />
                                 </Button>
                               );

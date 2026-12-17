@@ -52,7 +52,7 @@ export function HeroSection() {
   const { openConversation } = useConversation()
 
   return (
-    <section className="relative pt-28 sm:pt-36 pb-20 sm:pb-28 border-b border-white/[0.08] bg-[#090d14] overflow-hidden">
+    <section className="relative pt-28 sm:pt-36 pb-20 sm:pb-28 border-b border-slate-200 dark:border-white/[0.08] bg-slate-50 dark:bg-[#090d14] overflow-hidden">
       {/* Restrained top hairline light */}
       <div
         className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#38bdf8]/40 to-transparent"
@@ -67,17 +67,17 @@ export function HeroSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
           {/* Left: Positioning & Primary Actions */}
           <div className="lg:col-span-6 space-y-7">
-            <div className="inline-flex items-center gap-2.5 px-3 py-1 rounded-full bg-[#0b0f17] border border-white/[0.1] text-xs font-mono tracking-wide text-slate-300">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#38bdf8]" aria-hidden="true" />
+            <div className="inline-flex items-center gap-2.5 px-3 py-1 rounded-full bg-white dark:bg-[#0b0f17] border border-slate-200 dark:border-white/[0.1] text-xs font-mono tracking-wide text-slate-700 dark:text-slate-300 shadow-xs dark:shadow-none">
+              <span className="w-1.5 h-1.5 rounded-full bg-sky-600 dark:bg-[#38bdf8]" aria-hidden="true" />
               <span>Growth · Systems · Technology</span>
             </div>
 
-            <h1 className="text-3xl sm:text-5xl lg:text-[56px] font-bold text-white tracking-[-0.03em] leading-[1.07] text-balance">
+            <h1 className="text-3xl sm:text-5xl lg:text-[56px] font-bold text-slate-900 dark:text-white tracking-[-0.03em] leading-[1.07] text-balance">
               Build the systems behind your{" "}
               <span className="text-gradient-brand">next stage of growth.</span>
             </h1>
 
-            <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-xl">
+            <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl">
               From customer acquisition to intelligent automation and custom technology, Swaffy helps
               businesses build, operate and scale with confidence.
             </p>
@@ -105,7 +105,7 @@ export function HeroSection() {
               </Button>
             </div>
 
-            <p className="text-xs font-mono text-slate-400 pt-2">
+            <p className="text-xs font-mono text-slate-500 dark:text-slate-400 pt-2">
               &ldquo;We don&apos;t just help businesses get attention. We build the systems that turn
               attention into growth.&rdquo;
             </p>

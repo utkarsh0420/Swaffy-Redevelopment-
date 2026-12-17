@@ -112,7 +112,7 @@ export function ConversationModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 overflow-y-auto bg-black/80 backdrop-blur-sm"
+      className="fixed inset-0 z-50 overflow-y-auto bg-slate-950/60 dark:bg-black/80 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-labelledby="conversation-modal-title"
@@ -120,13 +120,13 @@ export function ConversationModal({
     >
       <div className="min-h-full flex items-center justify-center p-3 sm:p-6">
         <div
-          className="relative w-full max-w-xl rounded-2xl bg-[#0b0f17] border border-white/12 p-5 sm:p-8 shadow-2xl text-left my-auto"
+          className="relative w-full max-w-xl rounded-2xl bg-white dark:bg-[#0b0f17] border border-slate-200 dark:border-white/12 p-5 sm:p-8 shadow-2xl text-left my-auto"
           onClick={(e) => e.stopPropagation()}
         >
           <button
             type="button"
             onClick={onClose}
-            className="absolute top-4 right-4 sm:top-5 sm:right-5 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg bg-white/[0.04] hover:bg-white/[0.1] text-slate-400 hover:text-white transition-colors cursor-pointer"
+            className="absolute top-4 right-4 sm:top-5 sm:right-5 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-white/[0.04] dark:hover:bg-white/[0.1] text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white transition-colors cursor-pointer"
             aria-label="Close enquiry dialog"
           >
             <X className="w-4 h-4" />
@@ -134,13 +134,13 @@ export function ConversationModal({
 
         {success ? (
           <div className="text-center py-8 space-y-4">
-            <div className="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center mx-auto text-emerald-400">
+            <div className="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center mx-auto text-emerald-600 dark:text-emerald-400">
               <CheckCircle2 className="w-6 h-6" />
             </div>
-            <h3 id="conversation-modal-title" className="text-2xl font-bold text-white tracking-tight">
+            <h3 id="conversation-modal-title" className="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">
               Enquiry Received
             </h3>
-            <p className="text-sm text-slate-300 max-w-md mx-auto leading-relaxed">
+            <p className="text-sm text-slate-600 dark:text-slate-300 max-w-md mx-auto leading-relaxed">
               Thank you. Our team has received your project details and will review them before responding via email or phone.
             </p>
             <div className="pt-3 flex flex-wrap items-center justify-center gap-3">
@@ -156,7 +156,7 @@ export function ConversationModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="px-4 py-2 rounded-lg bg-white/[0.06] hover:bg-white/[0.12] text-white text-xs font-medium transition-colors cursor-pointer"
+                className="px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-white/[0.06] dark:hover:bg-white/[0.12] text-slate-900 dark:text-white text-xs font-medium transition-colors cursor-pointer"
               >
                 Close
               </button>
@@ -165,13 +165,13 @@ export function ConversationModal({
         ) : (
           <div className="space-y-5">
             <div className="pr-8">
-              <div className="text-[11px] font-mono uppercase tracking-widest text-[#38bdf8] mb-1.5">
+              <div className="text-[11px] font-mono uppercase tracking-widest text-sky-600 dark:text-[#38bdf8] mb-1.5">
                 Start a Conversation
               </div>
-              <h3 id="conversation-modal-title" className="text-2xl font-bold text-white tracking-tight">
+              <h3 id="conversation-modal-title" className="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">
                 {heading || "Tell us what you are building."}
               </h3>
-              <p className="text-xs sm:text-sm text-slate-400 mt-1.5 leading-relaxed">
+              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">
                 {subheading ||
                   "Share your business goals, bottlenecks, or software requirements and our team will respond directly."}
               </p>
@@ -183,44 +183,44 @@ export function ConversationModal({
                 href={SWAFFY_CONTACT.calUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-between gap-2 p-3 rounded-xl bg-[#06080c] border border-white/10 hover:border-[#2563eb]/50 transition-colors group"
+                className="flex items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 dark:bg-[#06080c] border border-slate-200 dark:border-white/10 hover:border-[#2563eb]/50 transition-colors group"
               >
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <Calendar className="w-4 h-4 text-[#38bdf8] flex-shrink-0" />
+                  <Calendar className="w-4 h-4 text-sky-600 dark:text-[#38bdf8] flex-shrink-0" />
                   <div className="min-w-0">
-                    <div className="text-xs font-semibold text-white truncate">Book Strategy Call</div>
-                    <div className="text-[11px] text-slate-400 truncate">30-min Cal.com window</div>
+                    <div className="text-xs font-semibold text-slate-900 dark:text-white truncate">Book Strategy Call</div>
+                    <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate">30-min Cal.com window</div>
                   </div>
                 </div>
-                <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-white group-hover:translate-x-0.5 transition-all flex-shrink-0" />
+                <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-slate-900 dark:group-hover:text-white group-hover:translate-x-0.5 transition-all flex-shrink-0" />
               </a>
 
               <a
                 href={SWAFFY_CONTACT.whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-between gap-2 p-3 rounded-xl bg-[#06080c] border border-white/10 hover:border-emerald-500/40 transition-colors group"
+                className="flex items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 dark:bg-[#06080c] border border-slate-200 dark:border-white/10 hover:border-emerald-500/40 transition-colors group"
               >
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <MessageSquare className="w-4 h-4 text-emerald-400 flex-shrink-0" />
+                  <MessageSquare className="w-4 h-4 text-emerald-600 dark:text-emerald-400 flex-shrink-0" />
                   <div className="min-w-0">
-                    <div className="text-xs font-semibold text-white truncate">Chat on WhatsApp</div>
-                    <div className="text-[11px] text-slate-400 truncate">{SWAFFY_CONTACT.phoneDisplay}</div>
+                    <div className="text-xs font-semibold text-slate-900 dark:text-white truncate">Chat on WhatsApp</div>
+                    <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate">{SWAFFY_CONTACT.phoneDisplay}</div>
                   </div>
                 </div>
-                <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-white group-hover:translate-x-0.5 transition-all flex-shrink-0" />
+                <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-slate-900 dark:group-hover:text-white group-hover:translate-x-0.5 transition-all flex-shrink-0" />
               </a>
             </div>
 
             <div className="relative flex items-center justify-center py-1">
-              <div className="border-t border-white/[0.08] w-full" />
-              <span className="bg-[#0b0f17] px-3 text-[10px] font-mono uppercase tracking-wider text-slate-500 absolute">
+              <div className="border-t border-slate-200 dark:border-white/[0.08] w-full" />
+              <span className="bg-white dark:bg-[#0b0f17] px-3 text-[10px] font-mono uppercase tracking-wider text-slate-500 absolute">
                 Or send a brief
               </span>
             </div>
 
             {error && (
-              <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-red-300 text-xs">
+              <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-red-700 dark:text-red-300 text-xs">
                 {error}
               </div>
             )}
@@ -228,7 +228,7 @@ export function ConversationModal({
             <form onSubmit={handleSubmit} className="space-y-3.5">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div className="space-y-1">
-                  <label htmlFor="modal-name" className="text-[11px] font-mono text-slate-300 uppercase">
+                  <label htmlFor="modal-name" className="text-[11px] font-mono text-slate-700 dark:text-slate-300 uppercase">
                     Name *
                   </label>
                   <input
@@ -238,11 +238,11 @@ export function ConversationModal({
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     placeholder="Your full name"
-                    className="w-full bg-[#06080c] border border-white/10 rounded-lg px-3.5 py-2.5 text-base sm:text-xs text-white placeholder:text-slate-500 focus:border-[#2563eb] outline-none"
+                    className="w-full bg-slate-50 dark:bg-[#06080c] border border-slate-200 dark:border-white/10 rounded-lg px-3.5 py-2.5 text-base sm:text-xs text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-[#2563eb] outline-none"
                   />
                 </div>
                 <div className="space-y-1">
-                  <label htmlFor="modal-company" className="text-[11px] font-mono text-slate-300 uppercase">
+                  <label htmlFor="modal-company" className="text-[11px] font-mono text-slate-700 dark:text-slate-300 uppercase">
                     Company / Website
                   </label>
                   <input
@@ -251,14 +251,14 @@ export function ConversationModal({
                     value={formData.company}
                     onChange={(e) => setFormData({ ...formData, company: e.target.value })}
                     placeholder="Company name or URL"
-                    className="w-full bg-[#06080c] border border-white/10 rounded-lg px-3.5 py-2.5 text-base sm:text-xs text-white placeholder:text-slate-500 focus:border-[#2563eb] outline-none"
+                    className="w-full bg-slate-50 dark:bg-[#06080c] border border-slate-200 dark:border-white/10 rounded-lg px-3.5 py-2.5 text-base sm:text-xs text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-[#2563eb] outline-none"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div className="space-y-1">
-                  <label htmlFor="modal-email" className="text-[11px] font-mono text-slate-300 uppercase">
+                  <label htmlFor="modal-email" className="text-[11px] font-mono text-slate-700 dark:text-slate-300 uppercase">
                     Business Email *
                   </label>
                   <input
@@ -268,11 +268,11 @@ export function ConversationModal({
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     placeholder="name@company.com"
-                    className="w-full bg-[#06080c] border border-white/10 rounded-lg px-3.5 py-2.5 text-base sm:text-xs text-white placeholder:text-slate-500 focus:border-[#2563eb] outline-none"
+                    className="w-full bg-slate-50 dark:bg-[#06080c] border border-slate-200 dark:border-white/10 rounded-lg px-3.5 py-2.5 text-base sm:text-xs text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-[#2563eb] outline-none"
                   />
                 </div>
                 <div className="space-y-1">
-                  <label htmlFor="modal-phone" className="text-[11px] font-mono text-slate-300 uppercase">
+                  <label htmlFor="modal-phone" className="text-[11px] font-mono text-slate-700 dark:text-slate-300 uppercase">
                     Phone / WhatsApp
                   </label>
                   <input
@@ -281,20 +281,20 @@ export function ConversationModal({
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                     placeholder="+91 98765 43210"
-                    className="w-full bg-[#06080c] border border-white/10 rounded-lg px-3.5 py-2.5 text-base sm:text-xs text-white placeholder:text-slate-500 focus:border-[#2563eb] outline-none"
+                    className="w-full bg-slate-50 dark:bg-[#06080c] border border-slate-200 dark:border-white/10 rounded-lg px-3.5 py-2.5 text-base sm:text-xs text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-[#2563eb] outline-none"
                   />
                 </div>
               </div>
 
               <div className="space-y-1">
-                <label htmlFor="modal-service" className="text-[11px] font-mono text-slate-300 uppercase">
+                <label htmlFor="modal-service" className="text-[11px] font-mono text-slate-700 dark:text-slate-300 uppercase">
                   Area of Interest *
                 </label>
                 <select
                   id="modal-service"
                   value={formData.service}
                   onChange={(e) => setFormData({ ...formData, service: e.target.value })}
-                  className="w-full bg-[#06080c] border border-white/10 rounded-lg px-3.5 py-2.5 text-base sm:text-xs text-white focus:border-[#2563eb] outline-none"
+                  className="w-full bg-slate-50 dark:bg-[#06080c] border border-slate-200 dark:border-white/10 rounded-lg px-3.5 py-2.5 text-base sm:text-xs text-slate-900 dark:text-white focus:border-[#2563eb] outline-none"
                 >
                   {ALL_ENQUIRY_SERVICES.map((svc) => (
                     <option key={svc} value={svc}>
@@ -305,7 +305,7 @@ export function ConversationModal({
               </div>
 
               <div className="space-y-1">
-                <label htmlFor="modal-notes" className="text-[11px] font-mono text-slate-300 uppercase">
+                <label htmlFor="modal-notes" className="text-[11px] font-mono text-slate-700 dark:text-slate-300 uppercase">
                   Project Details *
                 </label>
                 <textarea
@@ -315,7 +315,7 @@ export function ConversationModal({
                   value={formData.notes}
                   onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
                   placeholder="Describe what you want to build, automate, or grow..."
-                  className="w-full bg-[#06080c] border border-white/10 rounded-lg p-3 text-base sm:text-xs text-white placeholder:text-slate-500 focus:border-[#2563eb] outline-none resize-none"
+                  className="w-full bg-slate-50 dark:bg-[#06080c] border border-slate-200 dark:border-white/10 rounded-lg p-3 text-base sm:text-xs text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-[#2563eb] outline-none resize-none"
                 />
               </div>
 
