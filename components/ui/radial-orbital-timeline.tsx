@@ -44,9 +44,29 @@ export default function RadialOrbitalTimeline({
     y: 0,
   });
   const [activeNodeId, setActiveNodeId] = useState<number | null>(null);
+  const [effectiveRadius, setEffectiveRadius] = useState<number>(radius);
   const containerRef = useRef<HTMLDivElement>(null);
   const orbitRef = useRef<HTMLDivElement>(null);
   const nodeRefs = useRef<Record<number, HTMLDivElement | null>>({});
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+
+    const updateRadius = () => {
+      const width = el.clientWidth;
+      if (width > 0 && width < 380) {
+        setEffectiveRadius(Math.max(95, Math.min(radius, Math.floor((width - 96) / 2))));
+      } else {
+        setEffectiveRadius(radius);
+      }
+    };
+
+    updateRadius();
+    const observer = new ResizeObserver(updateRadius);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [radius]);
 
   const handleContainerClick = (e: React.MouseEvent<HTMLDivElement>) => {
     if (e.target === containerRef.current || e.target === orbitRef.current) {
@@ -123,14 +143,11 @@ export default function RadialOrbitalTimeline({
     const angle = ((index / total) * 360 + rotationAngle) % 360;
     const radian = (angle * Math.PI) / 180;
 
-    const x = radius * Math.cos(radian) + centerOffset.x;
-    const y = radius * Math.sin(radian) + centerOffset.y;
+    const x = effectiveRadius * Math.cos(radian) + centerOffset.x;
+    const y = effectiveRadius * Math.sin(radian) + centerOffset.y;
 
     const zIndex = Math.round(100 + 50 * Math.cos(radian));
-    const opacity = Math.max(
-      0.4,
-      Math.min(1, 0.4 + 0.6 * ((1 + Math.sin(radian)) / 2))
-    );
+    const opacity = 1;
 
     return { x, y, angle, zIndex, opacity };
   };
@@ -162,7 +179,7 @@ export default function RadialOrbitalTimeline({
   return (
     <div
       className={cn(
-        "w-full h-screen flex flex-col items-center justify-center bg-[#090d14] overflow-visible",
+        "w-full min-h-[400px] h-[100dvh] flex flex-col items-center justify-center bg-[#090d14] overflow-visible",
         className
       )}
       ref={containerRef}
@@ -177,22 +194,22 @@ export default function RadialOrbitalTimeline({
             transform: `translate(${centerOffset.x}px, ${centerOffset.y}px)`,
           }}
         >
-          <div className="absolute w-16 h-16 rounded-full bg-gradient-to-br from-[#38bdf8] via-[#2563eb] to-[#17185b] shadow-[0_0_32px_rgba(37,99,235,0.45)] flex items-center justify-center z-10">
+          <div className="absolute w-14 h-14 rounded-full bg-gradient-to-br from-[#38bdf8] via-[#2563eb] to-[#17185b] shadow-[0_0_28px_rgba(37,99,235,0.4)] flex items-center justify-center z-10">
             <div className="absolute w-20 h-20 rounded-full border border-[#38bdf8]/30 animate-ping opacity-70"></div>
             <div
               className="absolute w-24 h-24 rounded-full border border-[#2563eb]/20 animate-ping opacity-50"
               style={{ animationDelay: "0.5s" }}
             ></div>
-            <div className="w-11 h-11 rounded-full bg-[#090d14]/90 border border-white/15 backdrop-blur-md flex items-center justify-center">
+            <div className="w-12 h-12 rounded-full bg-[#090d14]/90 border border-white/15 backdrop-blur-md flex items-center justify-center">
               <SwaffyLogo variant="mark" size="sm" />
             </div>
           </div>
 
           <div
-            className="absolute rounded-full border border-white/[0.12] pointer-events-none"
+            className="absolute rounded-full border border-[#38bdf8]/30 shadow-[0_0_24px_rgba(56,189,248,0.08)] pointer-events-none"
             style={{
-              width: `${radius * 2}px`,
-              height: `${radius * 2}px`,
+              width: `${effectiveRadius * 2}px`,
+              height: `${effectiveRadius * 2}px`,
             }}
           ></div>
 
@@ -237,42 +254,47 @@ export default function RadialOrbitalTimeline({
 
                 <div
                   className={`
-                  w-10 h-10 rounded-full flex items-center justify-center
+                  w-11 h-11 rounded-full flex items-center justify-center
                   ${
                     isExpanded
                       ? "bg-[#2563eb] text-white"
                       : isRelated
                       ? "bg-[#161f30] text-[#38bdf8]"
-                      : "bg-[#090d14] text-slate-200"
+                      : "bg-[#0c121e] text-[#38bdf8]"
                   }
                   border-2 
                   ${
                     isExpanded
-                      ? "border-[#38bdf8] shadow-lg shadow-[#38bdf8]/30"
+                      ? "border-[#38bdf8] shadow-lg shadow-[#38bdf8]/35"
                       : isRelated
-                      ? "border-[#38bdf8]/70 animate-pulse"
-                      : "border-white/25 hover:border-[#38bdf8]/60"
+                      ? "border-[#38bdf8]/80 animate-pulse"
+                      : "border-[#38bdf8]/40 shadow-[0_0_20px_rgba(37,99,235,0.22)] hover:border-[#38bdf8]/80"
                   }
                   transition-all duration-300 transform
                   ${isExpanded ? "scale-125" : ""}
                 `}
                 >
-                  <Icon size={16} />
+                  <Icon size={18} />
                 </div>
 
                 <div
                   className={`
-                  absolute top-12 left-1/2 -translate-x-1/2 whitespace-nowrap
-                  text-xs font-semibold tracking-wider
+                  absolute top-[52px] left-1/2 -translate-x-1/2 whitespace-nowrap
+                  px-2.5 py-0.5 rounded-full border backdrop-blur-md
+                  text-xs font-semibold tracking-wide
                   transition-all duration-300
-                  ${isExpanded ? "text-white scale-110" : "text-slate-300"}
+                  ${
+                    isExpanded
+                      ? "bg-[#2563eb]/90 border-[#38bdf8]/60 text-white scale-110 shadow-md"
+                      : "bg-[#0c121e]/95 border-white/[0.14] text-white shadow-sm"
+                  }
                 `}
                 >
                   {item.title}
                 </div>
 
                 {showCard && isExpanded && (
-                  <Card className="absolute top-20 left-1/2 -translate-x-1/2 w-64 bg-[#101622]/95 backdrop-blur-xl border-white/[0.14] shadow-2xl shadow-[#2563eb]/15 overflow-visible">
+                  <Card className="absolute top-20 left-1/2 -translate-x-1/2 w-[min(16rem,calc(100vw-2rem))] bg-[#101622]/95 backdrop-blur-xl border-white/[0.14] shadow-2xl shadow-[#2563eb]/15 overflow-visible">
                     <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-px h-3 bg-[#38bdf8]/50"></div>
                     <CardHeader className="pb-2">
                       <div className="flex justify-between items-center">

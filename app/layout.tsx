@@ -48,8 +48,8 @@ export const metadata: Metadata = {
       "We don't just help businesses get attention. We build the systems that turn attention into growth.",
   },
   icons: {
-    icon: "/swaffy-logo.svg",
-    apple: "/swaffy-logo.png",
+    icon: "/swaffy-mark.png",
+    apple: "/swaffy-mark.png",
   },
 }
 

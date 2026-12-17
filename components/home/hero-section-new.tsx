@@ -116,7 +116,7 @@ export function HeroSection() {
             <RadialOrbitalTimeline
               timelineData={ARCHITECTURE_TIMELINE_DATA}
               radius={145}
-              className="h-[460px] sm:h-[500px] bg-transparent"
+              className="h-[410px] sm:h-[480px] lg:h-[500px] bg-transparent"
             />
           </div>
         </div>

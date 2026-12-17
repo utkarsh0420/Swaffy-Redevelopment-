@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useState } from "react"
+import React from "react"
 import Link from "next/link"
 import {
   ArrowRight,
@@ -10,19 +10,11 @@ import {
   CheckCircle2,
   Clock,
   Compass,
-  Users,
-  Calculator,
-  Package,
-  BadgeIndianRupee,
-  FileText,
-  TrendingUp,
-  Shield,
-  LayoutGrid,
-  ClipboardList,
 } from "lucide-react"
 import { useConversation } from "@/components/site-shell"
-import { SWAFFY_CONTACT, type ModuleStatus } from "@/lib/swaffy-data"
+import { SWAFFY_CONTACT } from "@/lib/swaffy-data"
 import { Reveal } from "@/components/motion-reveal"
+import { SolarOsOrbit } from "@/components/solar-os/solar-os-orbit"
 
 const SOLAR_PROBLEMS = [
   {
@@ -62,203 +54,18 @@ const SOLAR_PROBLEMS = [
   },
 ] as const
 
-interface ProductModuleView {
-  id: string
-  num: string
-  name: string
-  status: ModuleStatus
-  icon: React.ComponentType<{ className?: string }>
-  headline: string
-  replaces: string
-  description: string
-  structure: { label: string; value: string }[]
-  connectedTo: string[]
-}
-
-const WORKSPACE_MODULES: ProductModuleView[] = [
-  {
-    id: "lead-management",
-    num: "01",
-    name: "Lead Management",
-    status: "Available",
-    icon: Users,
-    headline: "Capture and organize every solar enquiry from first touch.",
-    replaces: "Scattered WhatsApp chats, call logs, and ad-hoc spreadsheets",
-    description:
-      "A structured intake layer for residential, commercial, and industrial prospects with source attribution, qualification status, and assigned ownership.",
-    structure: [
-      { label: "Record Fields", value: "Contact, Location, Segment, Lead Source, Assigned Owner" },
-      { label: "Stage Flow", value: "New Enquiry → Qualified → Survey Scheduled → Quoted" },
-      { label: "Context Stored", value: "Monthly bill range, property type, follow-up notes" },
-    ],
-    connectedTo: ["Site Surveys", "Sales Operations"],
-  },
-  {
-    id: "site-surveys",
-    num: "02",
-    name: "Site Surveys",
-    status: "In Development",
-    icon: ClipboardList,
-    headline: "Standardized field data capture linked directly to customer records.",
-    replaces: "Paper checklists, unorganized phone photos, and verbal handoffs",
-    description:
-      "Captures roof geometry, usable area, shading constraints, and electrical connection details in a structured template ready for system sizing.",
-    structure: [
-      { label: "Field Inputs", value: "Roof Type, Usable Area, Orientation, Shading Notes" },
-      { label: "Electrical Context", value: "Sanctioned Load, Phase Type, Meter Location" },
-      { label: "Handoff Target", value: "Feeds directly into Solar Calculator sizing inputs" },
-    ],
-    connectedTo: ["Lead Management", "Solar Calculator"],
-  },
-  {
-    id: "solar-calculator",
-    num: "03",
-    name: "Solar Calculator",
-    status: "Available",
-    icon: Calculator,
-    headline: "Consistent system sizing without repeated spreadsheet math.",
-    replaces: "Manual Excel formulas copied per enquiry",
-    description:
-      "Standardizes capacity recommendations and component pairing using customer electricity consumption, tariff inputs, and product specifications.",
-    structure: [
-      { label: "Inputs", value: "Monthly Units / Bill, Roof Capacity, System Type" },
-      { label: "Outputs", value: "Recommended kW Capacity, Module Count, Inverter Sizing" },
-      { label: "Consistency", value: "Shared engineering baseline across the entire team" },
-    ],
-    connectedTo: ["Product Catalogue", "Pricing Management", "Proposals & Quotations"],
-  },
-  {
-    id: "product-catalogue",
-    num: "04",
-    name: "Product Catalogue",
-    status: "Available",
-    icon: Package,
-    headline: "Centralized hardware specifications for modules, inverters, and BOS.",
-    replaces: "Outdated PDF datasheets shared across chat groups",
-    description:
-      "Maintains approved panels, inverters, structures, and accessories with accurate wattage, warranty, and technical metadata.",
-    structure: [
-      { label: "Categories", value: "Solar Modules, Inverters, Mounting Structures, BOS" },
-      { label: "Attributes", value: "Brand, Capacity, Technology, Warranty Terms" },
-      { label: "Usage", value: "Selectable directly inside calculator and quote builders" },
-    ],
-    connectedTo: ["Solar Calculator", "Pricing Management"],
-  },
-  {
-    id: "pricing-management",
-    num: "05",
-    name: "Pricing Management",
-    status: "Available",
-    icon: BadgeIndianRupee,
-    headline: "Controlled pricing schedules and margin baselines in one place.",
-    replaces: "Conflicting pricing spreadsheets across sales reps",
-    description:
-      "Defines standardized component pricing, installation tiers, and tax structures so quotes stay accurate and commercially consistent.",
-    structure: [
-      { label: "Controls", value: "Hardware Costing, Installation Rates, Tax Structures" },
-      { label: "Tiering", value: "Residential, Commercial, and Custom Capacity Rules" },
-      { label: "Governance", value: "Admin-managed baselines to protect project margins" },
-    ],
-    connectedTo: ["Product Catalogue", "Proposals & Quotations"],
-  },
-  {
-    id: "proposals-quotations",
-    num: "06",
-    name: "Proposals & Quotations",
-    status: "In Development",
-    icon: FileText,
-    headline: "Structured client quotations built directly from verified system specs.",
-    replaces: "Manual Word/Canva edits and error-prone copy-paste PDFs",
-    description:
-      "Compiles customer details, calculated capacity, selected catalogue components, and approved pricing into consistent, versioned proposals.",
-    structure: [
-      { label: "Auto-Populated", value: "Customer Profile, kW Sizing, Hardware Specs, Pricing" },
-      { label: "Versioning", value: "Revision history tied to each customer opportunity" },
-      { label: "Commercial Focus", value: "Clear scope, deliverables, and payment milestones" },
-    ],
-    connectedTo: ["Solar Calculator", "Pricing Management", "Sales Operations"],
-  },
-  {
-    id: "sales-operations",
-    num: "07",
-    name: "Sales Operations",
-    status: "In Development",
-    icon: TrendingUp,
-    headline: "Pipeline visibility from qualified enquiry through deal approval.",
-    replaces: "Status updates buried in daily standup calls and spreadsheets",
-    description:
-      "Tracks active opportunities across survey, quotation, negotiation, and sign-off stages so no qualified solar buyer stalls unnoticed.",
-    structure: [
-      { label: "Pipeline View", value: "Enquiry → Survey → Proposal Sent → Approved" },
-      { label: "Accountability", value: "Clear next-action dates and assigned sales owners" },
-      { label: "Visibility", value: "Active deal breakdown by stage and segment" },
-    ],
-    connectedTo: ["Lead Management", "Proposals & Quotations", "Business Workspace"],
-  },
-  {
-    id: "team-role-management",
-    num: "08",
-    name: "Team & Role Management",
-    status: "Available",
-    icon: Shield,
-    headline: "Clear workspace permissions for leadership, sales, and field teams.",
-    replaces: "Shared logins and unrestricted spreadsheets",
-    description:
-      "Separates administrative pricing control from sales and field survey workflows so every team member sees what they need.",
-    structure: [
-      { label: "Roles", value: "Business Admin, Sales Executive, Site Survey Engineer" },
-      { label: "Boundaries", value: "Protected pricing controls and scoped record access" },
-      { label: "Auditability", value: "Clear attribution on surveys, quotes, and updates" },
-    ],
-    connectedTo: ["Business Workspace"],
-  },
-  {
-    id: "business-workspace",
-    num: "09",
-    name: "Business Workspace",
-    status: "In Development",
-    icon: LayoutGrid,
-    headline: "One connected operating environment for solar installation companies.",
-    replaces: "Five disconnected tools stitched together manually",
-    description:
-      "Unites customer profiles, surveys, calculations, catalogues, quotes, and upcoming project execution workflows inside one coherent system.",
-    structure: [
-      { label: "Core Data", value: "Unified Customer & Property Record Across All Stages" },
-      { label: "Workflow Continuity", value: "Zero re-entry between enquiry, sizing, and quoting" },
-      { label: "Planned Next", value: "Post-sale installation tracking & automated workflows" },
-    ],
-    connectedTo: ["Lead Management", "Sales Operations", "Team & Role Management"],
-  },
-]
-
-const STATUS_BADGE: Record<ModuleStatus, { label: string; classes: string }> = {
-  Available: {
-    label: "Available Today",
-    classes: "text-emerald-300 bg-emerald-500/10 border-emerald-500/25",
-  },
-  "In Development": {
-    label: "In Active Development",
-    classes: "text-[#38bdf8] bg-[#38bdf8]/10 border-[#38bdf8]/25",
-  },
-  Planned: {
-    label: "Planned Roadmap",
-    classes: "text-slate-300 bg-white/[0.05] border-white/[0.12]",
-  },
-}
-
 export function SolarOsContent() {
   const { openConversation } = useConversation()
-  const [activeModuleIdx, setActiveModuleIdx] = useState(0)
-  const activeModule = WORKSPACE_MODULES[activeModuleIdx]
-  const ActiveIcon = activeModule.icon
 
-  const openDemoModal = () => {
+  const openDemoModal = (portalName?: string) => {
     openConversation({
-      service: "Swaffy Solar OS — Demo Request",
-      heading: "Request a Swaffy Solar OS Walkthrough",
+      service: portalName ? `Swaffy Solar OS — ${portalName}` : "Swaffy Solar OS — Demo Request",
+      heading: portalName
+        ? `Walkthrough: ${portalName}`
+        : "Request a Swaffy Solar OS Walkthrough",
       subheading:
-        "See what is available today, inspect the modules in active development, and discuss how Solar OS fits your solar operations.",
-      subject: "Swaffy Solar OS — Demo Request",
+        "See all 7 live orbital portals in action, explore what is available today, and align on upcoming enhancements in active development.",
+      subject: portalName ? `Swaffy Solar OS — ${portalName}` : "Swaffy Solar OS — Demo Request",
     })
   }
 
@@ -297,7 +104,7 @@ export function SolarOsContent() {
             <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
               <button
                 type="button"
-                onClick={openDemoModal}
+                onClick={() => openDemoModal()}
                 className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-sm font-semibold transition-colors cursor-pointer group"
               >
                 <span>Request a Demo</span>
@@ -343,6 +150,9 @@ export function SolarOsContent() {
         </div>
       </section>
 
+      {/* Interactive 7-Portal Constellation Orbit */}
+      <SolarOsOrbit onRequestDemo={(portalName) => openDemoModal(portalName)} />
+
       {/* The Operational Problems Solar Companies Face */}
       <section className="py-20 sm:py-24 border-b border-white/[0.08]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -380,162 +190,12 @@ export function SolarOsContent() {
               </div>
               <button
                 type="button"
-                onClick={openDemoModal}
+                onClick={() => openDemoModal()}
                 className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#38bdf8] hover:text-white transition-colors cursor-pointer"
               >
                 <span>Request Early Walkthrough</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Interactive 9-Module Product Blueprint Explorer */}
-      <section className="py-20 sm:py-24 border-b border-white/[0.08] bg-[#090d14]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Reveal>
-            <div className="max-w-3xl space-y-3 mb-12">
-              <div className="text-[11px] font-mono uppercase tracking-widest text-[#38bdf8]">
-                System Modules &amp; Architecture Blueprint
-              </div>
-              <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-[-0.02em]">
-                Nine connected modules designed around solar workflows.
-              </h2>
-              <p className="text-sm sm:text-base text-slate-400 leading-relaxed">
-                Inspect each module below to see its data structure, the manual friction it
-                replaces, and its current build status.
-              </p>
-            </div>
-          </Reveal>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            {/* Module Selector List */}
-            <div
-              className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2"
-              role="tablist"
-              aria-label="Swaffy Solar OS Modules"
-            >
-              {WORKSPACE_MODULES.map((mod, idx) => {
-                const Icon = mod.icon
-                const isSelected = idx === activeModuleIdx
-                const badge = STATUS_BADGE[mod.status]
-                return (
-                  <button
-                    key={mod.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={isSelected}
-                    onClick={() => setActiveModuleIdx(idx)}
-                    className={`text-left p-3.5 rounded-xl border transition-all cursor-pointer flex items-center justify-between gap-3 ${
-                      isSelected
-                        ? "bg-[#162033] border-[#38bdf8]/55"
-                        : "bg-[#101622] border-white/[0.13] hover:border-white/[0.22] hover:bg-[#141c2b]"
-                    }`}
-                  >
-                    <div className="flex items-center gap-3 min-w-0">
-                      <div
-                        className={`w-8 h-8 rounded-lg flex items-center justify-center border flex-shrink-0 ${
-                          isSelected
-                            ? "bg-[#2563eb]/15 border-[#2563eb]/40 text-[#38bdf8]"
-                            : "bg-white/[0.03] border-white/[0.08] text-slate-400"
-                        }`}
-                      >
-                        <Icon className="w-4 h-4" />
-                      </div>
-                      <div className="min-w-0">
-                        <div className="text-xs sm:text-sm font-semibold text-white truncate">
-                          <span className="font-mono text-slate-500 mr-2">{mod.num}</span>
-                          {mod.name}
-                        </div>
-                      </div>
-                    </div>
-                    <span
-                      className={`text-[10px] font-mono px-2 py-0.5 rounded border flex-shrink-0 whitespace-nowrap ${badge.classes}`}
-                    >
-                      {mod.status === "In Development" ? "In Dev" : mod.status}
-                    </span>
-                  </button>
-                )
-              })}
-            </div>
-
-            {/* Active Module Architectural Blueprint Panel */}
-            <div className="lg:col-span-7 surface-panel rounded-2xl p-4 sm:p-8 space-y-6">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-white/[0.08]">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-[#2563eb]/15 border border-[#2563eb]/35 flex items-center justify-center text-[#38bdf8]">
-                    <ActiveIcon className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <div className="text-[11px] font-mono text-slate-400 uppercase tracking-wider">
-                      Module {activeModule.num} · System Specification
-                    </div>
-                    <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
-                      {activeModule.name}
-                    </h3>
-                  </div>
-                </div>
-                <span
-                  className={`inline-flex items-center self-start sm:self-center text-[11px] font-mono px-2.5 py-1 rounded border flex-shrink-0 whitespace-nowrap ${
-                    STATUS_BADGE[activeModule.status].classes
-                  }`}
-                >
-                  {STATUS_BADGE[activeModule.status].label}
-                </span>
-              </div>
-
-              <div className="space-y-2">
-                <h4 className="text-base font-semibold text-slate-100">{activeModule.headline}</h4>
-                <p className="text-sm text-slate-400 leading-relaxed">{activeModule.description}</p>
-              </div>
-
-              <div className="p-4 rounded-xl bg-[#090d14] border border-white/[0.12]">
-                <div className="text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-1">
-                  Manual Friction Replaced
-                </div>
-                <div className="text-xs sm:text-sm text-slate-200">{activeModule.replaces}</div>
-              </div>
-
-              <div className="space-y-2.5">
-                <div className="text-[10px] font-mono uppercase tracking-wider text-[#38bdf8]">
-                  Module Data &amp; Workflow Structure
-                </div>
-                <div className="divide-y divide-white/[0.08] rounded-xl border border-white/[0.12] bg-[#090d14]">
-                  {activeModule.structure.map((row) => (
-                    <div
-                      key={row.label}
-                      className="p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 text-xs"
-                    >
-                      <span className="font-mono text-slate-400">{row.label}</span>
-                      <span className="text-slate-200 sm:text-right">{row.value}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-white/[0.06]">
-                <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono text-slate-400">
-                  <span>Connects to:</span>
-                  {activeModule.connectedTo.map((target) => (
-                    <span
-                      key={target}
-                      className="px-2 py-0.5 rounded bg-white/[0.04] border border-white/[0.08] text-slate-300 whitespace-nowrap"
-                    >
-                      {target}
-                    </span>
-                  ))}
-                </div>
-
-                <button
-                  type="button"
-                  onClick={openDemoModal}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#38bdf8] hover:text-white transition-colors cursor-pointer flex-shrink-0"
-                >
-                  <span>Request Demo of {activeModule.name}</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </button>
-              </div>
             </div>
           </div>
         </div>
@@ -660,7 +320,7 @@ export function SolarOsContent() {
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 flex-shrink-0">
               <button
                 type="button"
-                onClick={openDemoModal}
+                onClick={() => openDemoModal()}
                 className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-sm font-semibold transition-colors cursor-pointer"
               >
                 <span>Request a Demo</span>
