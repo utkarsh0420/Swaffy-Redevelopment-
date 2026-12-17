@@ -4,6 +4,7 @@ import React, { createContext, useContext, useState, useCallback } from "react"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { ConversationModal } from "@/components/conversation-modal"
+import { SwaffyChatbot } from "@/components/swaffy-chatbot"
 
 export type EnquiryContext = {
   service?: string
@@ -29,9 +30,11 @@ export function useConversation() {
 
 export function SiteShell({ children }: { children: React.ReactNode }) {
   const [isOpen, setIsOpen] = useState(false)
+  const [isChatOpen, setIsChatOpen] = useState(false)
   const [enquiryContext, setEnquiryContext] = useState<EnquiryContext>({})
 
   const openConversation = useCallback((options?: EnquiryContext) => {
+    setIsChatOpen(false)
     setEnquiryContext(options ?? {})
     setIsOpen(true)
   }, [])
@@ -43,7 +46,11 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
   return (
     <ConversationContext.Provider value={{ openConversation, closeConversation }}>
       <div className="min-h-screen min-h-dvh flex flex-col bg-background text-foreground selection:bg-[#2563eb] selection:text-white overflow-x-clip">
-        <Header onOpenConversation={() => openConversation()} />
+        <Header
+          onOpenConversation={() => openConversation()}
+          isChatOpen={isChatOpen}
+          onToggleChat={() => setIsChatOpen((prev) => !prev)}
+        />
         <div className="flex-1 min-w-0">{children}</div>
         <Footer />
         <ConversationModal
@@ -53,6 +60,11 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
           heading={enquiryContext.heading}
           subheading={enquiryContext.subheading}
           subject={enquiryContext.subject}
+        />
+        <SwaffyChatbot
+          hidden={isOpen}
+          isOpen={isChatOpen}
+          onOpenChange={setIsChatOpen}
         />
       </div>
     </ConversationContext.Provider>

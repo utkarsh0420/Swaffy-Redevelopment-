@@ -11,9 +11,11 @@ import { ThemeToggle } from "@/components/ui/theme-toggle"
 
 interface HeaderProps {
   onOpenConversation?: () => void
+  isChatOpen?: boolean
+  onToggleChat?: () => void
 }
 
-export function Header({ onOpenConversation }: HeaderProps) {
+export function Header({ onOpenConversation, isChatOpen = false, onToggleChat }: HeaderProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
   const pathname = usePathname()
@@ -110,6 +112,45 @@ export function Header({ onOpenConversation }: HeaderProps) {
 
         {/* Mobile Controls */}
         <div className="flex md:hidden items-center gap-2">
+          {onToggleChat && (
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => {
+                setIsMenuOpen(false)
+                onToggleChat()
+              }}
+              title={isChatOpen ? "Close SWAFFY Agent" : "Open SWAFFY Agent"}
+              aria-label={isChatOpen ? "Close SWAFFY Agent" : "Open SWAFFY Agent"}
+              aria-expanded={isChatOpen}
+              className={`relative h-[44px] px-3 gap-1.5 text-xs font-medium ${
+                isChatOpen
+                  ? "border-[#2563eb] bg-[#2563eb]/10 text-[#2563eb] dark:text-[#38bdf8]"
+                  : ""
+              }`}
+            >
+              {isChatOpen ? (
+                <X className="w-4 h-4" />
+              ) : (
+                <>
+                  <span className="relative flex items-center">
+                    <img
+                      src="/swaffy-mark.png"
+                      alt=""
+                      width={20}
+                      height={20}
+                      className="w-5 h-5 rounded-full object-contain bg-white p-0.5"
+                    />
+                    <span
+                      className="absolute -bottom-0.5 -right-0.5 w-2 h-2 rounded-full bg-emerald-400 ring-1 ring-white dark:ring-[#090d14]"
+                      aria-hidden="true"
+                    />
+                  </span>
+                  <span>Agent</span>
+                </>
+              )}
+            </Button>
+          )}
           <ThemeToggle />
           <Button
             type="button"
